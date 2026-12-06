@@ -25,11 +25,44 @@ input[type=text],select{width:100%;background:#0d1729;color:var(--text);border:1
 .feed{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff0b;font-size:11px;line-height:1.4}.feed:last-child{border:0}.feed i{font-style:normal;font-size:16px}
 .empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}.statline{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.statline span{font-size:10px;padding:6px 8px;border-radius:8px;background:#ffffff0b;color:#c4d2e7}
 @media(min-width:600px){.metrics{max-width:760px;margin:auto}.top{max-width:760px;margin:auto}#page{padding-top:4px}.nav{max-width:760px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}.metric strong{font-size:17px}}
+
+/* Visual refinement + original vector icon system */
+.ui-icon{display:inline-flex;width:1.12em;height:1.12em;vertical-align:-.2em;align-items:center;justify-content:center;flex:0 0 auto;color:currentColor}
+.ui-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{position:relative;background:linear-gradient(145deg,#76e4ff,#8e82ff);border:1px solid #b5f0ff66;box-shadow:0 8px 26px #48baff30,inset 0 1px 0 #ffffff66}
+.logo svg{width:24px;height:24px;stroke:#071525;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top{padding-top:18px;padding-bottom:13px}
+.brand b{font-size:14px;letter-spacing:1.05px}
+.brand small{font-size:9px;letter-spacing:2px}
+.rank{font-weight:750;letter-spacing:.45px}
+.metrics{gap:9px;padding-top:5px;padding-bottom:15px}
+.metric{background:linear-gradient(155deg,#17243aee,#111b2ddd);border-color:#344967;border-radius:15px;box-shadow:0 5px 18px #00000014}
+.metric strong{font-size:16px;letter-spacing:-.3px}
+#page{padding-bottom:26px}
+.section-head{margin-top:12px;margin-bottom:15px}
+.section-head h1{font-size:24px;letter-spacing:-.8px}
+.panel,.tile{box-shadow:0 8px 24px #00000012}
+.panel{padding:15px;border-radius:16px}
+.tile{border-radius:16px;background:linear-gradient(155deg,#18253b,#121c30)}
+.tile .ico{width:34px;height:34px;display:grid;place-items:center;border:1px solid #5ddcff26;background:#5ddcff10;color:var(--cyan);border-radius:11px;font-size:19px}
+.modelicon{border:1px solid #5ddcff25;background:linear-gradient(145deg,#5ddcff1b,#9d8aff12);color:var(--cyan)}
+.btn{letter-spacing:.15px;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.985);filter:brightness(.94)}
+.choice{transition:border-color .15s,background .15s}
+.nav{padding-top:9px;box-shadow:0 -8px 28px #00000025}
+.nav button{font-weight:650;letter-spacing:.1px;min-width:0}
+.nav button span{width:25px;height:25px;display:grid;place-items:center;font-size:19px}
+.nav button.active{color:#7ee5ff}
+.nav button.active span{background:#5ddcff16;border:1px solid #5ddcff30;border-radius:9px}
+.feed .ui-icon{color:var(--cyan);margin-top:1px}
+.notice .ui-icon{color:var(--cyan)}
+@media(min-width:600px){#page{padding-top:8px}.panel{padding:17px}.hero{padding:20px}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="brand"><div class="logo">AI</div><div><b>MY AI EMPIRE</b><small>BUILD THE INTELLIGENCE</small></div></div>
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6l7 8 7-8v12"/><path d="M8 18h8"/></svg></div><div><b>MY AI EMPIRE</b><small>BUILD THE INTELLIGENCE</small></div></div>
  <div class="rank" id="rank">СТАРТАП · LVL 1</div>
 </header>
 <div class="metrics">
@@ -69,7 +102,7 @@ function load(){
  return Object.assign({},defaultState);
 }
 function save(){try{s.last=Date.now();localStorage.setItem('myai_empire_v3',JSON.stringify(s))}catch(e){toast('Не удалось сохранить прогресс на устройстве')}}
-function toast(t){const el=$('toast');el.textContent=t;el.style.opacity='1';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity='0',2100)}
+function toast(t){const el=$('toast');el.innerHTML=iconize(escapeHtml(t));el.style.opacity='1';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity='0',2100)}
 function staffCount(role){return s.staff.filter(x=>x.role===role).length}
 function payroll(){return s.staff.reduce((a,x)=>a+x.salary,0)}
 function researchRate(){return .018+staffCount('researcher')*.055+staffCount('data')*.025}
@@ -175,10 +208,60 @@ function research(){
  '<div class="notice">🔬 Исследования дают долгосрочное преимущество. Сначала можно вложиться в качество, затем — в снижение стоимости эксплуатации и крупные мультимодальные модели.</div>';
 }
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function iconize(markup){
+ const paths={
+ building:'<path d="M4 20V5l8-3 8 3v15"/><path d="M2 20h20M8 8h1m6 0h1M8 12h1m6 0h1M10 20v-4h4v4"/>',
+ brain:'<path d="M12 4a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 11a3.5 3.5 0 0 0 2 6.1A3 3 0 0 0 12 19z"/><path d="M12 4a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 11a3.5 3.5 0 0 1-2 6.1A3 3 0 0 1 12 19M12 4v15M8 9l2 2m6-2-2 2m-6 4 2-1m6 1-2-1"/>',
+ zap:'<path d="m13 2-3 8h7l-6 12 2-9H6z"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ flask:'<path d="M9 3h6m-5 0v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M8 15h8"/>',
+ chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/>',
+ image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>',
+ bot:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/>',
+ code:'<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/>',
+ rocket:'<path d="M5 15c-2 1-3 4-3 6 2 0 5-1 6-3"/><path d="M9 17 7 14l-3-2 4-5c3-4 8-5 12-5 0 4-1 9-5 12l-5 4-1-3z"/><circle cx="15" cy="8" r="2"/>',
+ handshake:'<path d="m3 12 4-4 4 2 3-2 7 4-7 7-4-3-3 2-4-6z"/><path d="m7 8 3-3 4 2 3-1 4 4M10 10l5 5"/>',
+ book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4v18m4-15h8m-8 4h8"/>',
+ shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+ snow:'<path d="M12 2v20M4 6l16 12M20 6 4 18M8 3l4 3 4-3M8 21l4-3 4 3"/>',
+ wrench:'<path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-3-3z"/>',
+ spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>'
+ };
+ const re=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*\uFE0F?/gu;
+ return markup.replace(re,em=>{
+  let n='spark';
+  if(/[🏢🏬🏭]/u.test(em))n='building';
+  else if(/[🧠]/u.test(em))n='brain';
+  else if(/[⚡🔌]/u.test(em))n='zap';
+  else if(/[👥🧑]/u.test(em))n='users';
+  else if(/[🌐🌍🌎🌏]/u.test(em))n='globe';
+  else if(/[🔬🧪]/u.test(em))n='flask';
+  else if(/[📈📊]/u.test(em))n='chart';
+  else if(/[🎨🖼️]/u.test(em))n='image';
+  else if(/[🎙️🎤]/u.test(em))n='mic';
+  else if(/[🤖]/u.test(em))n='bot';
+  else if(/[⌘💻]/u.test(em))n='code';
+  else if(/[🚀]/u.test(em))n='rocket';
+  else if(/[🤝]/u.test(em))n='handshake';
+  else if(/[📚📖]/u.test(em))n='book';
+  else if(/[🛡️]/u.test(em))n='shield';
+  else if(/[🧊❄️]/u.test(em))n='snow';
+  else if(/[🛠️🔧]/u.test(em))n='wrench';
+  else if(/[🧮]/u.test(em))n='chart';
+  else if(/[🌙⭐🏆✨💡]/u.test(em))n='spark';
+  return '<span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+paths[n]+'</svg></span>';
+ });
+}
+
 function render(){
  let html=s.tab==='home'?home():s.tab==='studio'?studio():s.tab==='compute'?compute():s.tab==='team'?team():s.tab==='market'?market():research();
- $('page').innerHTML=html;
+ $('page').innerHTML=iconize(html);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
+ $('nav').innerHTML=iconize($('nav').innerHTML);
  top();
 }
 function tab(t){s.tab=t;save();render();window.scrollTo(0,0)}
