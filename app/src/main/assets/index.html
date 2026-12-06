@@ -74,7 +74,7 @@ function staffCount(role){return s.staff.filter(x=>x.role===role).length}
 function payroll(){return s.staff.reduce((a,x)=>a+x.salary,0)}
 function researchRate(){return .018+staffCount('researcher')*.055+staffCount('data')*.025}
 function qualityBonus(){return staffCount('researcher')*2+staffCount('data')*1.5+(s.tech.safety?4:0)}
-function modelDemand(m){return Math.max(0,Math.floor(m.users*(m.type==='agent'?1.5:m.type==='image'?1.35:1)))}
+function modelDemand(m){return Math.max(0,Math.ceil(m.users/4*(m.type==='agent'?1.5:m.type==='image'?1.35:1)))}
 function incomeRate(){
  let revenue=0,cost=payroll()+s.servers*0.24;
  s.models.forEach(m=>{if(m.live){revenue+=m.users*m.price/10000;cost+=m.users*m.typeCost/10000}});
