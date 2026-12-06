@@ -32,6 +32,11 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Validate game JavaScript
+        run: |
+          sed -n '/<script>/,/<\/script>/p' app/src/main/assets/index.html | sed '1d;$d' > /tmp/game.js
+          node --check /tmp/game.js
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
