@@ -1,103 +1,264 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>My AI Empire — Silicon Studio</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>My AI Empire</title>
 <style>
-:root{--bg:#101522;--panel:#1a2232;--panel2:#222d40;--line:#35445c;--text:#f2f5fb;--muted:#a3afc2;--blue:#6ca9ff;--cyan:#68d9e8;--green:#62d6a5;--gold:#f2c477;--red:#f07883;--purple:#b7a0ff}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:linear-gradient(180deg,#19253a 0,#101522 240px);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));min-height:100vh}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}
-.top{position:sticky;top:0;z-index:10;background:#111a2bed;backdrop-filter:blur(14px);border-bottom:1px solid #33425a;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:1.2px;font-size:15px}.brand span{color:var(--cyan)}.era{font-size:10px;color:var(--muted);margin-top:3px}.cash{font-weight:900;color:var(--green);font-size:16px;text-align:right}.cash small{display:block;color:var(--muted);font-size:9px;font-weight:600}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 12px}.metric{background:#1b2638;border:1px solid #35445c;border-radius:12px;padding:9px}.metric label{font-size:9px;color:var(--muted);display:block}.metric b{font-size:14px;display:block;margin-top:3px}
-main{padding:0 12px}.screen{display:none}.screen.active{display:block}.section{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}.section h2{font-size:15px;margin:0}.section small{color:var(--muted);font-size:10px}
-.card{background:linear-gradient(145deg,#202c40,#192334);border:1px solid #394a63;border-radius:15px;padding:13px;margin:9px 0}.hero{background:linear-gradient(130deg,#263f5e,#252d4a 68%,#3a3153);border-color:#536b8e;padding:16px}.eyebrow{font-size:9px;letter-spacing:1.6px;color:var(--cyan);font-weight:900}.hero h1{font-size:22px;line-height:1.15;margin:7px 0}.muted{color:var(--muted);font-size:11px;line-height:1.5}.btn{border:0;border-radius:10px;padding:11px 13px;background:linear-gradient(100deg,#397fcb,#6b6bd7);font-weight:850;font-size:12px}.btn2{background:#2a3a53;border:1px solid #50627d;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:800}.btnGreen{background:#1c4a43;border:1px solid #367968;color:#a0f1d0;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:850}.btnRed{background:#512d3a;border:1px solid #8a4856;color:#ffb6bc;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:850}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.row strong{font-size:12px}.pill{font-size:9px;font-weight:850;padding:4px 8px;border-radius:20px;background:#28445a;color:#a6eaf1}.pill.good{background:#21483f;color:#9be7c8}.pill.warn{background:#513b2b;color:#ffd69b}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;background:#151f2f;border:1px solid #34445b;border-radius:12px}.stat .big{font-size:20px;font-weight:900;margin:4px 0}.stat small{color:var(--muted);font-size:10px}.bar{height:7px;border-radius:10px;background:#101827;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:50%}
-.item{display:flex;align-items:center;gap:10px;padding:10px;background:#151f2f;border:1px solid #34445b;border-radius:12px;margin:7px 0}.ico{width:39px;height:39px;border-radius:11px;background:#2b3c55;display:grid;place-items:center;font-size:21px;flex-shrink:0}.desc{flex:1;min-width:0}.desc b{font-size:12px}.desc small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}.price{color:var(--gold);font-size:11px;font-weight:900}
-.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 5px calc(7px + env(safe-area-inset-bottom));background:#101827f5;backdrop-filter:blur(16px);border-top:1px solid #3a4960}.tab{border:0;background:none;color:#a2afc2;border-radius:10px;padding:6px 1px;font-size:9px;font-weight:800}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:#8eddf0;background:#263a54}
-.formrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.formrow label{font-size:11px;color:#c5d0df}.formrow select,.formrow input{max-width:58%;background:#121c2b;color:#fff;border:1px solid #4b5c75;border-radius:9px;padding:8px;font-size:11px}.range{width:58%;accent-color:#69cde0}.chipgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.die{min-height:62px;background:#172235;border:1px solid #3a4b64;border-radius:9px;padding:7px 3px;text-align:center;font-size:9px;color:#b9c9dc}.die b{display:block;font-size:17px;margin-bottom:4px}.die.selected{border-color:var(--cyan);background:#213b50;box-shadow:inset 0 0 0 1px #68d9e8}
-.toast{position:fixed;z-index:40;bottom:92px;left:50%;transform:translateX(-50%);background:#e1fff5;color:#164638;border-radius:22px;padding:10px 15px;font-size:11px;font-weight:900;max-width:90vw;display:none}.toast.show{display:block}.notice{padding:10px;border:1px solid #4b5a72;background:#263449;border-radius:11px;font-size:10px;line-height:1.5;color:#c9d6e8;margin:9px 0}.feed{border-left:2px solid #557a9b;padding:2px 0 2px 10px;margin:9px 0;color:#c4d1e2;font-size:10px;line-height:1.5}.inline{display:flex;gap:7px;flex-wrap:wrap}.inline>*{flex:1}.tiny{font-size:9px;color:var(--muted)}.goodtxt{color:var(--green)}.badtxt{color:var(--red)}
-</style></head><body>
-<header class="top"><div><div class="brand">MY <span>AI</span> EMPIRE</div><div class="era" id="date">1995 · ГАРАЖНЫЙ СТАРТАП</div></div><div class="cash" id="cash">$7,000,000<small>КАПИТАЛ КОМПАНИИ</small></div></header>
-<div class="metrics"><div class="metric"><label>РЕПУТАЦИЯ</label><b id="rep">0</b></div><div class="metric"><label>ТЕХНОЛОГИИ</label><b id="tech">0 RP</b></div><div class="metric"><label>КОМАНДА</label><b id="staff">2 инженера</b></div></div>
-<main>
-<section class="screen active" id="screen-home">
-<div class="card hero"><div class="eyebrow">НОВАЯ КОМПАНИЯ · 1995</div><h1>От гаража до лидера индустрии</h1><p class="muted">Проектируй собственные процессоры и ускорители ИИ. Нанимай инженеров, запускай производство, выводи продукты на рынок и обгоняй конкурентов.</p><div class="inline"><button class="btn" onclick="go('design')">Создать первый чип →</button><button class="btn2" onclick="nextMonth()">Следующий месяц</button></div></div>
-<div class="section"><h2>Панель компании</h2><small id="status">СТАРТАП · УРОВЕНЬ 1</small></div>
-<div class="grid2"><div class="stat"><small>Продукты в портфеле</small><div class="big" id="products">0</div><small>CPU / GPU / NPU</small></div><div class="stat"><small>Производство</small><div class="big" id="capacity">0</div><small>чипов в месяц</small></div><div class="stat"><small>Продажи за месяц</small><div class="big" id="sales">0</div><small>единиц</small></div><div class="stat"><small>Доля рынка</small><div class="big" id="share">0%</div><small>во всех сегментах</small></div></div>
-<div class="section"><h2>Ближайшие цели</h2><small>План развития</small></div><div id="goals"></div>
-<div class="section"><h2>Новости индустрии</h2><small>События</small></div><div class="card" id="news"></div>
-</section>
-<section class="screen" id="screen-design">
-<div class="section"><h2>Лаборатория проектирования</h2><small>CHIP DESIGN</small></div>
-<div class="card hero"><div class="eyebrow">КОНСТРУКТОР КРИСТАЛЛА</div><h1>Создай свой процессор</h1><p class="muted">Балансируй производительность, себестоимость, энергопотребление и сложность производства. Более мощный чип не всегда означает больше прибыли.</p></div>
-<div class="card"><div class="row"><strong>Название продукта</strong><span class="pill">НОВЫЙ ПРОЕКТ</span></div><input id="chipname" value="ME-100" maxlength="20" style="width:100%;background:#121c2b;color:white;border:1px solid #4b5c75;border-radius:9px;padding:10px">
-<div class="formrow"><label>Тип чипа</label><select id="chiptype" onchange="calcChip()"><option value="cpu">CPU · Процессор</option><option value="gpu">GPU · Видеокарта</option><option value="npu">NPU · AI-ускоритель</option></select></div>
-<div class="formrow"><label>Архитектура ISA</label><select id="isa" onchange="calcChip()"><option value="x86">x86 · Совместимость с ПК</option><option value="arm">ARM · Энергоэффективность</option><option value="risc">RISC-V · Дешевле лицензирование</option></select></div>
-<div class="formrow"><label>Техпроцесс</label><select id="node" onchange="calcChip()"><option value="180">180 нм · Надёжный</option><option value="130">130 нм · Сбалансированный</option><option value="90">90 нм · Передовой</option></select></div>
-<div class="formrow"><label>Количество ядер <b id="coresval">4</b></label><input class="range" id="cores" type="range" min="1" max="16" value="4" oninput="calcChip()"></div>
-<div class="formrow"><label>Частота <b id="ghzval">1.8</b> GHz</label><input class="range" id="ghz" type="range" min="8" max="40" value="18" oninput="calcChip()"></div>
-<div class="formrow"><label>Кэш L2 <b id="cacheval">512</b> KB</label><input class="range" id="cache" type="range" min="1" max="16" value="4" oninput="calcChip()"></div>
-<div class="formrow"><label>Энергопакет</label><select id="power" onchange="calcChip()"><option value="eco">Eco · низкий TDP</option><option value="balanced" selected>Balanced</option><option value="turbo">Turbo · максимум</option></select></div>
-<div class="section"><h2>План кристалла</h2><small>Выбери блоки</small></div><div class="chipgrid" id="diegrid"></div><p class="tiny">Нажимай на ячейки, чтобы менять тип вычислительного блока. Состав кристалла влияет на специализацию и итоговую производительность.</p>
-<div class="grid2"><div class="stat"><small>Оценка производительности</small><div class="big" id="perf">—</div></div><div class="stat"><small>Площадь кристалла</small><div class="big" id="area">—</div></div><div class="stat"><small>Себестоимость</small><div class="big" id="cost">—</div></div><div class="stat"><small>Энергопотребление</small><div class="big" id="tdp">—</div></div></div>
-<div class="notice" id="designnote">Настрой параметры, затем отправь проект на тестирование. После тестов его можно запустить в производство.</div><button class="btn" style="width:100%" onclick="submitChip()">Запустить тестирование · $250,000</button></div>
-<div class="section"><h2>Мои разработки</h2><small>Портфель</small></div><div id="chiplist"></div>
-</section>
-<section class="screen" id="screen-factory">
-<div class="section"><h2>Производство</h2><small>FAB MANAGEMENT</small></div>
-<div class="card hero"><div class="eyebrow">ПРОМЫШЛЕННЫЙ КОМПЛЕКС</div><h1 id="fabtitle">Контрактное производство</h1><p class="muted">Пока у тебя нет собственной фабрики. Заказывай выпуск чипов у подрядчиков, а затем инвестируй в собственные линии.</p><div class="row"><span>Мощность</span><b id="fabcap">0 шт./мес.</b></div><div class="row"><span>Загрузка</span><b id="fabload">0%</b></div><div class="bar"><i id="fabbar" style="width:0%"></i></div></div>
-<div id="factoryactions"></div>
-<div class="section"><h2>Очередь производства</h2><small>Партии</small></div><div id="batches"></div>
-<div class="section"><h2>Контроль качества</h2><small>Yield rate</small></div><div class="card"><div class="row"><b>Выход годных кристаллов</b><strong id="yield">—</strong></div><div class="bar"><i id="yieldbar" style="width:0%"></i></div><p class="muted">Качество зависит от техпроцесса, исследований и уровня производства.</p></div>
-</section>
-<section class="screen" id="screen-rd">
-<div class="section"><h2>R&D · Исследования</h2><small>ТЕХНОЛОГИЧЕСКОЕ ДЕРЕВО</small></div>
-<div class="card hero"><div class="eyebrow">НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ОТДЕЛ</div><h1>Инвестируй в технологии</h1><p class="muted">Исследования открывают новые архитектуры, повышают эффективность производства и помогают создавать конкурентоспособные продукты.</p><div class="row"><span>Доступно очков исследований</span><b id="rdpoints">0 RP</b></div></div><div id="research"></div>
-<div class="section"><h2>Инженерный отдел</h2><small>КОМАНДА</small></div><div id="employees"></div><button class="btn" style="width:100%" onclick="hire()">Нанять инженера · $180,000</button>
-</section>
-<section class="screen" id="screen-market">
-<div class="section"><h2>Рынок и продажи</h2><small>MARKET INTELLIGENCE</small></div>
-<div class="card hero"><div class="eyebrow">ГЛОБАЛЬНЫЙ РЫНОК ЧИПОВ</div><h1>Найди свою нишу</h1><p class="muted">Сегменты отличаются спросом, конкуренцией и требованиями. Цена выше рынка снижает продажи, а слишком низкая цена съедает маржу.</p></div>
-<div class="section"><h2>Рыночные сегменты</h2><small>Спрос и конкуренты</small></div><div id="segments"></div>
-<div class="section"><h2>Настройка продаж</h2><small>Прайс-лист</small></div><div id="pricelist"></div>
-<div class="section"><h2>Финансы компании</h2><small>ЗА ПОСЛЕДНИЙ МЕСЯЦ</small></div><div class="grid2"><div class="stat"><small>Выручка</small><div class="big" id="revenue">$0</div></div><div class="stat"><small>Расходы</small><div class="big" id="expenses">$0</div></div></div>
-</section>
-</main>
-<nav class="tabs"><button class="tab active" data-screen="home"><span>🏢</span>Компания</button><button class="tab" data-screen="design"><span>🧩</span>Дизайн</button><button class="tab" data-screen="factory"><span>🏭</span>Фабрика</button><button class="tab" data-screen="rd"><span>🔬</span>R&D</button><button class="tab" data-screen="market"><span>📈</span>Рынок</button></nav><div class="toast" id="toast"></div>
+:root{--bg:#0b1020;--panel:#141d31;--panel2:#1b2942;--line:#2b3b58;--text:#f2f6ff;--muted:#9aabc6;--cyan:#5ddcff;--green:#62dfae;--gold:#ffcc78;--red:#ff7f91;--purple:#b7a0ff}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#203d66 0,transparent 52%),var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}button{border:0;color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}
+.top{padding:15px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#62dcff,#8d7aff);display:grid;place-items:center;color:#071321;font-weight:900;font-size:19px;box-shadow:0 6px 24px #48baff35}.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}.rank{font-size:11px;color:var(--gold);background:#ffcc7817;border:1px solid #ffcc7833;padding:7px 10px;border-radius:20px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 14px 12px}.metric{background:#121c30d9;border:1px solid #293a57;border-radius:13px;padding:9px 10px;min-width:0}.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.metric strong{font-size:15px;white-space:nowrap}.metric em{font-style:normal;color:var(--green);font-size:10px;display:block;margin-top:3px}
+#page{padding:0 14px 18px;max-width:760px;margin:auto}.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:9px 2px 12px;gap:8px}.section-head h1{font-size:22px;margin:0;letter-spacing:-.5px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--cyan);font-weight:800}
+.hero{background:linear-gradient(135deg,#1b3d60,#242b53 62%,#31264f);border:1px solid #52678b;border-radius:18px;padding:17px;margin-bottom:12px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#75dfff12;right:-65px;top:-75px}.hero h2{font-size:20px;margin:7px 0 5px}.hero p{color:#d1ddf0;font-size:12px;line-height:1.5;margin:0 0 13px;max-width:88%}.hero .big{font-size:27px;font-weight:850;letter-spacing:-1px}.tag{display:inline-block;font-size:9px;letter-spacing:1.3px;font-weight:800;color:#9beaff;background:#55dfff1a;border:1px solid #5ddcff44;padding:5px 8px;border-radius:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.panel h3{margin:0 0 10px;font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff0b}.row:last-child{border-bottom:0}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted)}.value{font-weight:750}.green{color:var(--green)}.gold{color:var(--gold)}.cyan{color:var(--cyan)}.purple{color:var(--purple)}.red{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.tile .ico{font-size:20px;margin-bottom:7px}.tile b{display:block;font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:4px}.tile strong{display:block;margin-top:8px;font-size:15px}
+.btn{background:linear-gradient(135deg,#53d9ff,#7c9dff);color:#071525;font-weight:850;border-radius:11px;padding:11px 14px;font-size:12px;width:100%;margin-top:10px;box-shadow:0 5px 18px #50cfff22}.btn.secondary{background:#263754;color:var(--text);border:1px solid #3c5275;box-shadow:none}.btn.good{background:linear-gradient(135deg,#5fe0b0,#8ae2c1)}.btn.warn{background:linear-gradient(135deg,#ffca77,#ff9d73)}.btn.small{width:auto;margin:0;padding:8px 11px;font-size:11px}.btnrow{display:flex;gap:8px}.btnrow .btn{flex:1}
+.progress{height:8px;background:#0a1222;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#9d9aff);border-radius:20px;transition:width .3s}
+.choice{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--line);background:#101a2d;border-radius:12px;margin:7px 0;cursor:pointer}.choice.selected{border-color:var(--cyan);background:#17334b}.choice input{accent-color:#5ddcff;margin-top:3px}.choice b{font-size:12px}.choice small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.4}
+input[type=text],select{width:100%;background:#0d1729;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}label.field{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px}
+.model{display:flex;gap:11px;align-items:center}.modelicon{width:42px;height:42px;border-radius:13px;background:#5ddcff18;display:grid;place-items:center;font-size:21px;flex-shrink:0}.model-info{min-width:0;flex:1}.model-info b{font-size:13px}.model-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.pill{font-size:9px;padding:5px 7px;border-radius:20px;background:#62dfae18;color:var(--green);border:1px solid #62dfae30;white-space:nowrap}
+.notice{border:1px solid #5ddcff33;background:#5ddcff0d;border-radius:12px;padding:11px;color:#c9e8f7;font-size:11px;line-height:1.5;margin:10px 0}
+.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0c1424f2;border-top:1px solid #2a3a55;display:grid;grid-template-columns:repeat(6,1fr);backdrop-filter:blur(16px)}.nav button{background:transparent;color:#8294b0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;padding:4px 0}.nav button span{font-size:18px}.nav button.active{color:var(--cyan)}.nav button.active span{filter:drop-shadow(0 0 6px #5ddcff88)}
+.feed{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff0b;font-size:11px;line-height:1.4}.feed:last-child{border:0}.feed i{font-style:normal;font-size:16px}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}.statline{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.statline span{font-size:10px;padding:6px 8px;border-radius:8px;background:#ffffff0b;color:#c4d2e7}
+@media(min-width:600px){.metrics{max-width:760px;margin:auto}.top{max-width:760px;margin:auto}#page{padding-top:4px}.nav{max-width:760px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">AI</div><div><b>MY AI EMPIRE</b><small>BUILD THE INTELLIGENCE</small></div></div>
+ <div class="rank" id="rank">СТАРТАП · LVL 1</div>
+</header>
+<div class="metrics">
+ <div class="metric"><small>Капитал</small><strong id="money">$12,000</strong><em id="cashflow">+$0 / сек</em></div>
+ <div class="metric"><small>Пользователи</small><strong id="users">0</strong><em id="usergrowth">клиенты моделей</em></div>
+ <div class="metric"><small>Репутация</small><strong id="rep">12 / 100</strong><em id="valuation">Оценка $12K</em></div>
+</div>
+<main id="page" aria-live="polite"></main>
+<nav class="nav" id="nav">
+ <button data-tab="home" class="active"><span>🏢</span>Компания</button>
+ <button data-tab="studio"><span>🧠</span>AI Studio</button>
+ <button data-tab="compute"><span>⚡</span>Серверы</button>
+ <button data-tab="team"><span>👥</span>Команда</button>
+ <button data-tab="market"><span>🌐</span>Рынок</button>
+ <button data-tab="research"><span>🔬</span>Наука</button>
+</nav>
+<div id="toast" style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#243651;border:1px solid #526987;color:white;padding:10px 14px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%;text-align:center"></div>
 <script>
-var $=function(id){return document.getElementById(id)};
-var fmt=function(n){return '$'+Math.floor(n).toLocaleString('en-US')};
-var blockTypes=[{id:'alu',name:'ALU',ico:'➕'},{id:'cache',name:'CACHE',ico:'▦'},{id:'vector',name:'VECTOR',ico:'◈'},{id:'io',name:'I/O',ico:'↔'},{id:'npu',name:'NPU',ico:'✦'}];
-var defaultDie=['alu','alu','cache','io','alu','vector','cache','io','alu','alu','vector','io','cache','alu','alu','io'];
-var state={cash:7000000,rep:0,rp:0,year:1995,month:1,staff:[{name:'Алексей Волков',role:'Архитектор CPU',level:1,salary:90000},{name:'Мария Ким',role:'Инженер схемотехники',level:1,salary:80000}],chips:[],batches:[],factory:0,die:defaultDie.slice(),lastRevenue:0,lastExpenses:0,totalSales:0,marketShare:0,researched:[],news:'Компания открыла гаражную лабораторию. Первый проект начинается сегодня.',lastSave:Date.now(),prices:{cpu:420,gpu:680,npu:950}};
-var storageOK=false;
-try{var raw=window.localStorage.getItem('mae_silicon_v2');if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'){state=Object.assign(state,parsed);storageOK=true}}else storageOK=true}catch(e){storageOK=false}
-if(!Array.isArray(state.staff))state.staff=[];if(!Array.isArray(state.chips))state.chips=[];if(!Array.isArray(state.batches))state.batches=[];if(!Array.isArray(state.researched))state.researched=[];if(!Array.isArray(state.die)||state.die.length!==16)state.die=defaultDie.slice();if(!state.prices)state.prices={cpu:420,gpu:680,npu:950};
-var toastTimer=null;
-function save(){state.lastSave=Date.now();try{window.localStorage.setItem('mae_silicon_v2',JSON.stringify(state));storageOK=true}catch(e){storageOK=false}}
-function toast(msg){var t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2400)}
-function go(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('active',e.id==='screen-'+id)});document.querySelectorAll('.tab').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-screen')===id)});render();window.scrollTo(0,0)}
-document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-screen'))})});
-function staffSalary(){return state.staff.reduce(function(a,b){return a+b.salary},0)}
-function cap(){return state.factory===0?0:state.factory===1?5000:state.factory===2?18000:50000}
-function chipStats(chip){return chip.stats||{perf:100,cost:120,area:90,tdp:65,yield:85}}
-function calcChip(){var cores=+$('cores').value,ghz=+$('ghz').value/10,cache=+$('cache').value,node=+$('node').value,isa=$('isa').value,type=$('chiptype').value,power=$('power').value,blocks=state.die;var alu=blocks.filter(function(x){return x==='alu'}).length,vec=blocks.filter(function(x){return x==='vector'}).length,npu=blocks.filter(function(x){return x==='npu'}).length,ca=blocks.filter(function(x){return x==='cache'}).length;var isaBonus=isa==='arm'?1.08:isa==='risc'?1.02:1;var typeBonus=type==='gpu'?1+vec*.12:type==='npu'?1+npu*.2:1+alu*.08;var powerBonus=power==='turbo'?1.25:power==='eco'?.82:1;var perf=Math.round((cores*ghz*18+cache*2+alu*4+vec*8+npu*10)*isaBonus*typeBonus*powerBonus*(180/node));var area=Math.round(cores*3+cache*1.5+blocks.length*2+(180/node)*8);var cost=Math.round((area*2100+cores*14000+cache*1800)*(180/node));var tdp=Math.round(cores*ghz*(power==='turbo'?13:power==='eco'?6:9)+vec*4+npu*6);$('coresval').textContent=cores;$('ghzval').textContent=ghz.toFixed(1);$('cacheval').textContent=cache*128;$('perf').textContent=perf+' pts';$('area').textContent=area+' mm²';$('cost').textContent=fmt(cost);$('tdp').textContent=tdp+' W';$('diegrid').innerHTML=blocks.map(function(k,i){var b=blockTypes.find(function(x){return x.id===k})||blockTypes[0];return '<button class="die" data-cell="'+i+'"><b>'+b.ico+'</b>'+b.name+'</button>'}).join('');$('diegrid').querySelectorAll('[data-cell]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-cell'),idx=blockTypes.findIndex(function(x){return x.id===state.die[i]});state.die[i]=blockTypes[(idx+1)%blockTypes.length].id;calcChip()})});var n=$('designnote');n.textContent='Архитектура '+isa.toUpperCase()+', '+node+' нм. '+(cost>1800000?'Высокая себестоимость — проверь бюджет.':'Проект укладывается в стартовый бюджет.');return {perf:perf,area:area,cost:cost,tdp:tdp,yield:Math.max(55,Math.min(99,90-(180/node-1)*12+state.researched.length*1.5))}}
-function submitChip(){var stats=calcChip(),name=$('chipname').value.trim()||'ME-'+(state.chips.length+100),type=$('chiptype').value;if(state.cash<250000){toast('Недостаточно средств для тестирования');return}if(state.chips.some(function(c){return c.name===name})){toast('Название уже занято');return}state.cash-=250000;var chip={id:Date.now(),name:name,type:type,isa:$('isa').value,node:+$('node').value,cores:+$('cores').value,ghz:+$('ghz').value/10,cache:+$('cache').value*128,die:state.die.slice(),stats:stats,price:state.prices[type]||500,status:'tested',quality:Math.max(55,Math.min(99,stats.yield)),sales:0};state.chips.push(chip);state.rp+=2;state.rep+=1;state.news='Завершено тестирование '+name+'. Производительность '+stats.perf+' pts.';save();render();toast('Чип прошёл тестирование! +2 RP')}
-function renderChips(){if(!state.chips.length)return '<div class="card muted">Пока нет разработок. Создай первый чип в лаборатории.</div>';return state.chips.map(function(c){return '<div class="item"><div class="ico">'+(c.type==='cpu'?'🧠':c.type==='gpu'?'🎮':'⚡')+'</div><div class="desc"><b>'+esc(c.name)+' · '+c.type.toUpperCase()+'</b><small>'+c.isa.toUpperCase()+' · '+c.node+' нм · '+c.cores+' ядер · '+c.stats.perf+' pts</small><small>Себестоимость '+fmt(c.stats.cost)+' · '+c.status+'</small></div><span class="pill">'+(c.sales||0)+' sold</span></div>'}).join('')}
-function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function goals(){var arr=[{done:state.chips.length>0,t:'Спроектируй первый процессор',d:'Создай и протестируй собственный кристалл.'},{done:state.factory>0,t:'Построй первую фабрику',d:'Открой производство на 5 000 чипов в месяц.'},{done:state.staff.length>=4,t:'Собери команду из 4 инженеров',d:'Расширь R&D и ускорь исследования.'},{done:state.researched.length>=3,t:'Изучи три технологии',d:'Открой конкурентные преимущества.'}];return arr.map(function(g){return '<div class="row"><span>'+ (g.done?'✅':'⬜')+' <b>'+g.t+'</b><div class="tiny">'+g.d+'</div></span><span class="pill '+(g.done?'good':'')+'">'+(g.done?'ГОТОВО':'ЦЕЛЬ')+'</span></div>'}).join('')}
-function renderHome(){$('products').textContent=state.chips.length;$('capacity').textContent=cap().toLocaleString('en-US');$('sales').textContent=state.totalSales.toLocaleString('en-US');$('share').textContent=state.marketShare.toFixed(1)+'%';$('status').textContent=state.rep>=15?'ПРОИЗВОДИТЕЛЬ · УРОВЕНЬ 2':'СТАРТАП · УРОВЕНЬ 1';$('goals').innerHTML='<div class="card">'+goals()+'</div>';$('news').innerHTML='<div class="feed">'+esc(state.news)+'</div><div class="tiny">Текущий период: '+state.year+' / '+String(state.month).padStart(2,'0')+'</div>'}
-function renderFactory(){var c=cap(),used=state.batches.reduce(function(a,b){return a+b.qty},0);$('fabtitle').textContent=state.factory===0?'Контрактное производство':state.factory===1?'Fab-1 · Кремниевая линия':state.factory===2?'Fab-2 · Продвинутая линия':'Fab-3 · High-volume';$('fabcap').textContent=c.toLocaleString('en-US')+' шт./мес.';$('fabload').textContent=c?Math.min(100,Math.round(used/c*100))+'%':'0%';$('fabbar').style.width=(c?Math.min(100,used/c*100):0)+'%';$('yield').textContent=(state.factory===0?'—':Math.min(99,85+state.researched.length*2+(state.factory-1)*4))+'%';$('yieldbar').style.width=(state.factory===0?0:Math.min(99,85+state.researched.length*2+(state.factory-1)*4))+'%';var fac=[{level:1,name:'Построить Fab-1',price:1800000,capacity:'5 000 чипов/мес.'},{level:2,name:'Расширить до Fab-2',price:6500000,capacity:'18 000 чипов/мес.'},{level:3,name:'Открыть Fab-3',price:18000000,capacity:'50 000 чипов/мес.'}];$('factoryactions').innerHTML=state.factory>=3?'<div class="notice">Максимальный уровень фабрики достигнут.</div>':fac.filter(function(f){return f.level===state.factory+1}).map(function(f){return '<div class="card"><div class="row"><b>🏭 '+f.name+'</b><span class="price">'+fmt(f.price)+'</span></div><p class="muted">'+f.capacity+' · Улучшает качество и снижает себестоимость.</p><button class="btn" style="width:100%" onclick="buildFab('+f.level+','+f.price+')">Инвестировать</button></div>'}).join('');$('batches').innerHTML=state.batches.length?state.batches.map(function(b,i){return '<div class="item"><div class="ico">📦</div><div class="desc"><b>'+esc(b.name)+'</b><small>'+b.qty.toLocaleString('en-US')+' шт. · затраты '+fmt(b.cost)+'</small></div><button class="btnGreen" onclick="cancelBatch('+i+')">Отменить</button></div>'}).join(''):'<div class="card muted">Очередь пуста. Протестируй чип, чтобы заказать первую партию.</div>';if(state.factory===0)$('batches').innerHTML+='<div class="notice">Пока нет своей фабрики: выпуск доступен через контрактных производителей в меню «Рынок».</div>'}
-function buildFab(level,price){if(state.cash<price){toast('Недостаточно средств');return}state.cash-=price;state.factory=level;state.news='Открыта фабрика уровня '+level+'. Производственные мощности выросли.';save();render();toast('Фабрика построена!')}
-function cancelBatch(i){var b=state.batches[i];if(!b)return;state.cash+=Math.floor(b.cost*.7);state.batches.splice(i,1);save();render();toast('Партия отменена, возвращено 70% затрат')}
-function hire(){if(state.staff.length>=12){toast('Достигнут лимит штата');return}if(state.cash<180000){toast('Нужно $180,000');return}state.cash-=180000;var names=['Иван Петров','Елена Смирнова','Денис Орлов','Анна Волкова','Марк Ли','София Морозова','Джеймс Миллер','Ольга Ким'];var roles=['Архитектор CPU','Инженер GPU','Специалист по верификации','Инженер производства','Исследователь ИИ'];state.staff.push({name:names[(state.staff.length+2)%names.length],role:roles[state.staff.length%roles.length],level:1,salary:65000+state.staff.length*8000});state.news='В команду принят новый специалист: '+state.staff[state.staff.length-1].name+'.';save();render();toast('Инженер нанят')}
-var researchDefs=[{id:'arch',name:'Микроархитектура следующего поколения',cost:5,desc:'+12% производительности новых CPU.',effect:'performance'},{id:'yield',name:'Контроль качества пластин',cost:7,desc:'+5% выхода годных кристаллов.',effect:'yield'},{id:'gpu',name:'Параллельные вычисления',cost:10,desc:'Открывает специализацию GPU.',effect:'gpu'},{id:'ai',name:'Нейронные ускорители',cost:14,desc:'Открывает NPU и AI-рынок.',effect:'npu'},{id:'process',name:'Передовой техпроцесс',cost:18,desc:'Открывает 65 нм и снижает себестоимость.',effect:'node'},{id:'automation',name:'Роботизация фабрики',cost:22,desc:'Снижает производственные расходы на 12%.',effect:'factory'}];
-function renderRD(){$('rdpoints').textContent=state.rp+' RP';$('research').innerHTML=researchDefs.map(function(r){var done=state.researched.indexOf(r.id)>=0;return '<div class="card"><div class="row"><b>🔬 '+r.name+'</b><span class="pill '+(done?'good':'')+'">'+(done?'ИЗУЧЕНО':r.cost+' RP')+'</span></div><p class="muted">'+r.desc+'</p><button class="btn2" '+(done||state.rp<r.cost?'disabled':'')+' onclick="research(\''+r.id+'\')">'+(done?'✓ Открыто':'Исследовать · '+r.cost+' RP')+'</button></div>'}).join('');$('employees').innerHTML=state.staff.map(function(e,i){return '<div class="item"><div class="ico">👩‍🔬</div><div class="desc"><b>'+esc(e.name)+'</b><small>'+esc(e.role)+' · Уровень '+e.level+' · '+fmt(e.salary)+'/мес.</small></div><button class="btn2" onclick="trainStaff('+i+')">Обучить</button></div>'}).join('')}
-function research(id){var r=researchDefs.find(function(x){return x.id===id});if(!r||state.rp<r.cost||state.researched.indexOf(id)>=0)return;state.rp-=r.cost;state.researched.push(id);state.news='Завершено исследование: '+r.name+'.';save();render();toast('Технология изучена')}
-function trainStaff(i){var e=state.staff[i];if(!e||state.cash<90000){toast('Обучение стоит $90,000');return}state.cash-=90000;e.level++;e.salary+=10000;state.rp+=2;save();render();toast(e.name+' повысил квалификацию · +2 RP')}
-var segments=[{id:'cpu',name:'Настольные CPU',icon:'🖥️',demand:12000,competition:68,need:'Высокая однопоточная скорость'},{id:'gpu',name:'Графические GPU',icon:'🎮',demand:6500,competition:52,need:'Параллельные вычисления и память'},{id:'npu',name:'AI-ускорители',icon:'🧠',demand:1800,competition:28,need:'Энергоэффективность и матричные операции'}];
-function renderMarket(){$('segments').innerHTML=segments.map(function(g){var best=state.chips.filter(function(c){return c.type===g.id}).sort(function(a,b){return b.stats.perf-a.stats.perf})[0];return '<div class="card"><div class="row"><b>'+g.icon+' '+g.name+'</b><span class="pill">'+g.competition+'% конкуренция</span></div><div class="row"><span class="muted">Месячный спрос</span><b>'+g.demand.toLocaleString('en-US')+' шт.</b></div><div class="row"><span class="muted">Требования</span><small>'+g.need+'</small></div><div class="row"><span class="muted">Твой продукт</span><b>'+(best?esc(best.name):'Нет продукта')+'</b></div></div>'}).join('');$('pricelist').innerHTML=state.chips.length?state.chips.map(function(c){return '<div class="card"><div class="row"><b>'+esc(c.name)+' · '+c.type.toUpperCase()+'</b><span class="price">Цена $'+state.prices[c.type]+'</span></div><input aria-label="Цена" type="range" min="100" max="2500" step="25" value="'+(state.prices[c.type]||500)+'" style="width:100%;accent-color:#68d9e8" oninput="setPrice(\''+c.type+'\',this.value)"><div class="row"><small class="muted">Себестоимость: '+fmt(c.stats.cost)+'</small><button class="btnGreen" onclick="orderBatch('+c.id+')">Заказать партию</button></div></div>'}).join(''):'<div class="card muted">Сначала разработай чип в лаборатории.</div>';$('revenue').textContent=fmt(state.lastRevenue);$('expenses').textContent=fmt(state.lastExpenses)}
-function setPrice(type,value){state.prices[type]=+value;var labels=document.querySelectorAll('.price');}
-function orderBatch(id){var c=state.chips.find(function(x){return x.id===id});if(!c)return;var qty=state.factory===0?500:Math.min(cap(),1000);var unit=Math.max(80,c.stats.cost/20);var cost=qty*unit;if(state.cash<cost){toast('Не хватает капитала на партию: '+fmt(cost));return}var max=cap()||2000,used=state.batches.reduce(function(a,b){return a+b.qty},0);if(used+qty>max){toast('Недостаточно производственной мощности');return}state.cash-=cost;state.batches.push({chipId:c.id,name:c.name,qty:qty,cost:cost,unitCost:unit*.65});state.news='Заказана партия '+c.name+' · '+qty+' шт.';save();render();toast('Партия добавлена в очередь')}
-function nextMonth(){state.month++;if(state.month>12){state.month=1;state.year++}var payroll=staffSalary(),maintenance=state.factory*45000+state.chips.length*18000,expenses=payroll+maintenance+Math.max(0,state.batches.length)*10000,revenue=0,sold=0;state.batches.forEach(function(b){var c=state.chips.find(function(x){return x.id===b.chipId});if(!c)return;var segment=segments.find(function(x){return x.id===c.type}),price=state.prices[c.type]||500,affordability=Math.max(.08,Math.min(1.3,1.35-price/Math.max(1,price+250))),quality=(c.quality||85)/100,qty=Math.min(b.qty,Math.floor(segment.demand*(.12+quality*.35)*affordability));if(qty>0){revenue+=qty*price*100;sold+=qty;c.sales=(c.sales||0)+qty;b.qty-=qty}});state.batches=state.batches.filter(function(b){return b.qty>0});var profit=revenue-expenses;state.cash+=profit;state.lastRevenue=revenue;state.lastExpenses=expenses;state.totalSales+=sold;state.marketShare=Math.min(100,state.marketShare+sold/1000);state.rp+=Math.max(1,Math.floor(state.staff.reduce(function(a,e){return a+e.level},0)/3));if(profit>0)state.rep+=1;if(state.cash<0){state.news='Кассовый разрыв! Пересмотри расходы и цены.'}else if(sold>0){state.news='Месяц завершён: продано '+sold.toLocaleString('en-US')+' чипов. Финансовый результат '+fmt(profit)+'.'}else{state.news='Новый месяц. Пока нет продаж — разработай продукт и запусти производство.'}save();render();toast('Период закрыт · '+(profit>=0?'+':'')+fmt(profit))}
-function render(){var active=document.querySelector('.screen.active');var id=active?active.id.replace('screen-',''):'home';if(id==='home')renderHome();if(id==='design'){if(!$('diegrid').children.length)calcChip();$('chiplist').innerHTML=renderChips()}if(id==='factory')renderFactory();if(id==='rd')renderRD();if(id==='market')renderMarket();$('cash').innerHTML=fmt(state.cash)+'<small>КАПИТАЛ КОМПАНИИ</small>';$('rep').textContent=state.rep;$('tech').textContent=state.rp+' RP';$('staff').textContent=state.staff.length+' инженера';$('date').textContent=state.year+' · '+String(state.month).padStart(2,'0')+' · '+(state.year===1995?'ГАРАЖНЫЙ СТАРТАП':'ПОЛУПРОВОДНИКОВАЯ КОМПАНИЯ')}
-function init(){document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('active',e.id==='screen-home')});document.querySelectorAll('.tab').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-screen')==='home')});calcChip();render();if(!storageOK)toast('Автосохранение недоступно на этом устройстве');}
-window.addEventListener('error',function(e){toast('Ошибка интерфейса: '+(e.message||'неизвестно'))});
-init();
-</script></body></html>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.floor(n).toLocaleString('en-US');
+const compact=n=>n>=1000000?(n/1000000).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'K':Math.floor(n).toLocaleString('en-US');
+const types={
+ chat:{name:'Текстовая модель',icon:'💬',desc:'Диалоги, поиск, помощники',demand:1.0,base:1.0},
+ image:{name:'Генератор изображений',icon:'🎨',desc:'Иллюстрации, дизайн, реклама',demand:1.5,base:1.35},
+ voice:{name:'Голосовой ИИ',icon:'🎙️',desc:'Речь, транскрибация, ассистенты',demand:1.25,base:1.2},
+ agent:{name:'AI-агент',icon:'🤖',desc:'Автоматизация рабочих процессов',demand:1.8,base:1.55},
+ code:{name:'Кодовая модель',icon:'⌘',desc:'Программирование и анализ кода',demand:1.4,base:1.45}
+};
+const defaultState={
+ tab:'home',money:12000,rep:12,users:0,level:1,xp:0,research:0,models:[],staff:[],servers:1,capacity:140,used:0,dataQuality:58,tech:{rag:false,quant:false,safety:false,multi:false,dist:false},marketing:0,contracts:[],completed:0,news:[],training:null,last:Date.now(),lastNews:Date.now(),modelSeq:1,saveVersion:2
+};
+let s=load();
+function load(){
+ try{const raw=localStorage.getItem('myai_empire_v3');if(raw){const v=JSON.parse(raw);return Object.assign({},defaultState,v,{tech:Object.assign({},defaultState.tech,v.tech||{})})}}catch(e){}
+ return Object.assign({},defaultState);
+}
+function save(){try{s.last=Date.now();localStorage.setItem('myai_empire_v3',JSON.stringify(s))}catch(e){toast('Не удалось сохранить прогресс на устройстве')}}
+function toast(t){const el=$('toast');el.textContent=t;el.style.opacity='1';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity='0',2100)}
+function staffCount(role){return s.staff.filter(x=>x.role===role).length}
+function payroll(){return s.staff.reduce((a,x)=>a+x.salary,0)}
+function researchRate(){return .018+staffCount('researcher')*.055+staffCount('data')*.025}
+function qualityBonus(){return staffCount('researcher')*2+staffCount('data')*1.5+(s.tech.safety?4:0)}
+function modelDemand(m){return Math.max(0,Math.floor(m.users*(m.type==='agent'?1.5:m.type==='image'?1.35:1)))}
+function incomeRate(){
+ let revenue=0,cost=payroll()+s.servers*0.24;
+ s.models.forEach(m=>{if(m.live){revenue+=m.users*m.price/10000;cost+=m.users*m.typeCost/10000}});
+ return revenue-cost;
+}
+function valuation(){return Math.max(12000,s.money*1.2+s.rep*900+s.users*5+s.models.length*2200)}
+function totalUsers(){return s.models.reduce((a,m)=>a+(m.live?m.users:0),0)}
+function rankName(){return s.level<3?'СТАРТАП':s.level<6?'AI-ЛАБОРАТОРИЯ':s.level<10?'TECH-КОМПАНИЯ':'AI-КОРПОРАЦИЯ'}
+function top(){
+ $('money').textContent=fmt(s.money);$('cashflow').textContent=(incomeRate()>=0?'+':'')+fmt(incomeRate())+' / сек';
+ $('users').textContent=compact(totalUsers());$('usergrowth').textContent=s.models.length+' моделей в каталоге';
+ $('rep').textContent=Math.floor(s.rep)+' / 100';$('valuation').textContent='Оценка '+fmt(valuation());
+ $('rank').textContent=rankName()+' · LVL '+s.level;
+}
+function head(title,sub){return '<div class="section-head"><div><div class="eyebrow">MY AI EMPIRE</div><h1>'+title+'</h1><p>'+sub+'</p></div></div>'}
+function progress(p){return '<div class="progress"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'}
+function card(title,body){return '<section class="panel"><h3>'+title+'</h3>'+body+'</section>'}
+function home(){
+ let live=s.models.filter(m=>m.live).length, train=s.training;
+ let next= Math.max(0,s.level*5000-s.xp);
+ let models=s.models.length?s.models.map(m=>'<div class="row"><div class="model"><div class="modelicon">'+types[m.type].icon+'</div><div class="model-info"><b>'+escapeHtml(m.name)+'</b><small>'+types[m.type].name+' · качество '+m.quality+'/100</small></div></div><span class="pill">'+(m.live?'В ПРОДЕ':'ГОТОВА')+'</span></div>').join(''):'<div class="empty">Пока нет моделей. Создай первую в AI Studio.</div>';
+ let activity=s.news.slice(-4).reverse().map(n=>'<div class="feed"><i>'+n.icon+'</i><div>'+n.text+'<div class="tiny">'+n.time+'</div></div></div>').join('');
+ return head('Твоя AI-компания','От гаражной лаборатории до лидера индустрии')+
+ '<section class="hero"><span class="tag">ТВОЯ ШТАБ-КВАРТИРА</span><h2>Создавай интеллект. Строй империю.</h2><p>Разрабатывай собственные модели, собирай команду, развивай вычислительную инфраструктуру и зарабатывай на технологиях.</p><div class="big">'+fmt(valuation())+'</div><div class="tiny">Текущая оценка компании</div><div class="statline"><span>🧠 '+s.models.length+' моделей</span><span>⚡ '+s.capacity+' CU</span><span>👥 '+s.staff.length+' сотрудников</span></div></section>'+
+ '<div class="grid2"><div class="tile"><div class="ico">📈</div><b>Доход в секунду</b><strong class="'+(incomeRate()>=0?'green':'red')+'">'+(incomeRate()>=0?'+':'')+fmt(incomeRate())+'</strong><small>После расходов на команду и серверы</small></div><div class="tile"><div class="ico">🌍</div><b>Активные пользователи</b><strong>'+compact(totalUsers())+'</strong><small>Клиенты всех опубликованных моделей</small></div></div>'+
+ card('Прогресс компании','<div class="row"><span>Уровень '+s.level+'</span><b>'+Math.floor(s.xp)+' / '+(s.level*5000)+' XP</b></div>'+progress(s.xp/(s.level*5000)*100)+'<div class="tiny">До следующего уровня: '+compact(next)+' XP. Уровень открывает новые возможности и контракты.</div>')+
+ card('Твои модели',models)+
+ (train?card('Обучение в процессе','<div class="row"><b>'+escapeHtml(train.name)+'</b><span id="trainpct">'+trainingPercent()+'%</span></div>'+progress(trainingPercent())+'<div class="tiny">Завершение: '+Math.max(1,Math.ceil((train.end-Date.now())/1000))+' сек.</div>'):'')+
+ card('Последние события',activity||'<div class="empty">Здесь появятся новости компании, результаты исследований и сделки.</div>')+
+ '<div class="notice">💡 Совет: сначала выпусти небольшую модель, найди первых клиентов и реинвестируй прибыль в серверы и команду.</div>';
+}
+function trainingPercent(){if(!s.training)return 0;return Math.min(99,Math.max(0,100-(s.training.end-Date.now())/s.training.duration*100))}
+function studio(){
+ let t=s.training;
+ let models=s.models.map(m=>'<div class="panel"><div class="model"><div class="modelicon">'+types[m.type].icon+'</div><div class="model-info"><b>'+escapeHtml(m.name)+'</b><small>'+types[m.type].name+' · '+m.size.toUpperCase()+' · качество '+m.quality+'/100</small></div><span class="pill">'+(m.live?'В ПРОДАКШЕНЕ':'ГОТОВА')+'</span></div><div class="statline"><span>👥 '+compact(m.users)+' пользователей</span><span>💵 '+fmt(m.price)+'/10k запросов</span><span>⚡ '+m.compute+' CU</span></div>'+(m.live?'<div class="tiny" style="margin-top:8px">Модель приносит '+fmt(m.users*m.price/10000)+' в секунду до вычета расходов на вычисления.</div>':'<button class="btn good" data-action="release" data-id="'+m.id+'">🚀 Опубликовать модель</button>')+'</div>').join('')||'<div class="empty">Каталог пуст. Создай первую модель ниже.</div>';
+ let form='<section class="panel"><h3>Новый AI-проект</h3><label class="field">Название модели</label><input id="modelname" type="text" maxlength="28" placeholder="Например, Nova Assistant"><label class="field">Тип модели</label><div class="grid2">'+Object.keys(types).map((k,i)=>'<label class="choice '+(i===0?'selected':'')+'"><input type="radio" name="modeltype" value="'+k+'" '+(i===0?'checked':'')+'><span><b>'+types[k].icon+' '+types[k].name+'</b><small>'+types[k].desc+'</small></span></label>').join('')+'</div><label class="field">Размер модели</label><select id="modelsize"><option value="small">Compact · 1B · быстрая и дешёвая</option><option value="medium">Pro · 7B · сбалансированная</option><option value="large">Ultra · 30B · дорогая и мощная</option></select><label class="field">Обучающие данные</label><select id="dataset"><option value="basic">Открытый датасет · качество 55 · бесплатно</option><option value="curated">Подготовленный датасет · качество 72 · $1,200</option><option value="premium">Премиум-корпус · качество 88 · $3,800</option></select><div id="trainestimate" class="notice">Оценка стоимости: $1,800 · время: 45 сек. · требуется 90 CU</div><button class="btn" data-action="train" '+(t?'disabled':'')+'>'+(t?'⏳ Обучение уже идёт':'🧠 Начать обучение')+'</button></section>';
+ return head('AI Studio','Разработка собственных моделей — главное сердце компании')+
+ '<div class="hero"><span class="tag">MODEL DEVELOPMENT</span><h2>От идеи до собственной модели</h2><p>Выбирай специализацию, качество данных и размер нейросети. Сильные модели сложнее и дороже обучать, но они могут занять более прибыльные ниши.</p><div class="statline"><span>📦 '+s.models.length+' проектов</span><span>🚀 '+s.models.filter(m=>m.live).length+' опубликовано</span><span>🔬 '+s.research.toFixed(1)+' RP</span></div></div>'+
+ (t?card('Текущее обучение','<div class="row"><b>'+escapeHtml(t.name)+'</b><b id="trainpct">'+trainingPercent()+'%</b></div>'+progress(trainingPercent())+'<div class="tiny">Затрачено '+fmt(t.cost)+' · осталось около '+Math.max(1,Math.ceil((t.end-Date.now())/1000))+' сек.</div>'):'')+
+ form+card('Каталог моделей',models);
+}
+function compute(){
+ let demand=s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0),usage=Math.min(100,demand/Math.max(1,s.capacity)*100),cost=s.servers*.24;
+ let upgrades=[
+ {id:'gpu',name:'GPU-узел A100',desc:'+140 CU вычислительной мощности',price:6500,cap:140,icon:'🖥️'},
+ {id:'cluster',name:'AI-кластер H200',desc:'+420 CU и доступ к крупным моделям',price:22000,cap:420,icon:'⚡'},
+ {id:'cooling',name:'Жидкостное охлаждение',desc:'Снижает эксплуатационные расходы серверов',price:4800,cap:0,icon:'❄️'}
+ ];
+ return head('Compute Center','Вычислительная мощность — топливо твоего ИИ')+
+ '<div class="hero"><span class="tag">DATA CENTER</span><h2>Серверная инфраструктура</h2><p>Обучение требует свободных вычислительных ресурсов. После релиза модели продолжают потреблять мощность на обработку пользовательских запросов.</p><div class="big">'+s.capacity+' CU</div><div class="tiny">Доступная мощность · используется '+Math.floor(usage)+'%</div>'+progress(usage)+'</div>'+
+ '<div class="grid2"><div class="tile"><div class="ico">🧮</div><b>Нагрузка</b><strong>'+demand+' CU</strong><small>Текущий спрос от опубликованных моделей</small></div><div class="tile"><div class="ico">🔌</div><b>Расходы</b><strong>'+fmt(cost)+'/сек</strong><small>Содержание серверов и охлаждения</small></div></div>'+
+ card('Мощности и апгрейды',upgrades.map(u=>'<div class="row"><div class="model"><div class="modelicon">'+u.icon+'</div><div class="model-info"><b>'+u.name+'</b><small>'+u.desc+'</small><small class="gold">'+fmt(u.price)+'</small></div></div><button class="btn small" data-action="upgrade" data-id="'+u.id+'" '+(s.money<u.price?'disabled':'')+'>Купить</button></div>').join(''))+
+ card('Управление нагрузкой','<div class="row"><span>Вычислительная мощность</span><b>'+s.capacity+' CU</b></div><div class="row"><span>Потребление моделей</span><b>'+demand+' CU</b></div><div class="row"><span>Свободный резерв</span><b class="'+(s.capacity-demand>=0?'green':'red')+'">'+(s.capacity-demand)+' CU</b></div><div class="notice">'+(demand>s.capacity?'⚠️ Серверы перегружены. Пользователи теряют скорость, а репутация может снижаться.':'✅ Мощностей хватает. Есть запас для роста аудитории и новых запусков.')+'</div>');
+}
+const roles=[
+ {id:'researcher',name:'ML-исследователь',icon:'🧑‍🔬',salary:2.4,price:1800,desc:'+2 к качеству моделей и больше research points'},
+ {id:'data',name:'Инженер данных',icon:'🧹',salary:1.8,price:1300,desc:'Повышает качество датасетов и обучения'},
+ {id:'ops',name:'MLOps-инженер',icon:'🛠️',salary:2.1,price:1600,desc:'Снижает эксплуатационные расходы и сбои'},
+ {id:'sales',name:'Менеджер продаж',icon:'🤝',salary:1.7,price:1400,desc:'Ускоряет рост пользователей и контрактов'}
+];
+function team(){
+ let team=s.staff.map((x,i)=>'<div class="row"><div class="model"><div class="modelicon">'+x.icon+'</div><div class="model-info"><b>'+x.name+'</b><small>'+x.roleName+' · зарплата '+fmt(x.salary)+'/сек</small></div></div><span class="pill">В ШТАТЕ</span></div>').join('')||'<div class="empty">Пока ты и один маленький сервер. Пора собрать команду.</div>';
+ return head('Команда','Нанимай специалистов и развивай компетенции лаборатории')+
+ '<div class="hero"><span class="tag">PEOPLE & CULTURE</span><h2>Сильная команда создаёт сильный ИИ</h2><p>Каждый специалист усиливает определённую часть бизнеса. Но зарплаты идут постоянно — следи за денежным потоком.</p><div class="statline"><span>👥 '+s.staff.length+' сотрудников</span><span>💸 '+fmt(payroll())+'/сек зарплаты</span><span>🔬 '+researchRate().toFixed(2)+' RP/сек</span></div></div>'+
+ card('Нанять специалиста',roles.map(r=>'<div class="row"><div class="model"><div class="modelicon">'+r.icon+'</div><div class="model-info"><b>'+r.name+' · '+staffCount(r.id)+'</b><small>'+r.desc+'</small><small class="gold">Найм '+fmt(r.price)+' · '+fmt(r.salary)+'/сек</small></div></div><button class="btn small" data-action="hire" data-id="'+r.id+'" '+(s.money<r.price?'disabled':'')+'>Нанять</button></div>').join(''))+
+ card('Текущий штат',team);
+}
+const contractPool=[
+ {id:'c1',name:'Чат-помощник для интернет-магазина',type:'chat',min:50,reward:5200,users:0,desc:'Нужна стабильная текстовая модель с качеством от 50.'},
+ {id:'c2',name:'Генератор рекламных изображений',type:'image',min:62,reward:8800,desc:'Создать визуальный AI-инструмент для маркетинга.'},
+ {id:'c3',name:'Голосовой оператор поддержки',type:'voice',min:60,reward:9400,desc:'Автоматизация входящих звонков и консультаций.'},
+ {id:'c4',name:'Агент для автоматизации бизнеса',type:'agent',min:68,reward:14500,desc:'Автономное выполнение цепочек бизнес-задач.'},
+ {id:'c5',name:'Ассистент разработчика',type:'code',min:64,reward:11200,desc:'Помощник программистов с генерацией и анализом кода.'}
+];
+function market(){
+ let contracts=contractPool.filter(c=>!s.contracts.includes(c.id)).map(c=>{let eligible=s.models.some(m=>m.live&&m.type===c.type&&m.quality>=c.min);return '<div class="row"><div class="model"><div class="modelicon">'+types[c.type].icon+'</div><div class="model-info"><b>'+c.name+'</b><small>'+c.desc+'</small><small class="gold">Награда '+fmt(c.reward)+' · качество от '+c.min+'</small></div></div><button class="btn small" data-action="contract" data-id="'+c.id+'" '+(!eligible?'disabled':'')+'>Взять</button></div>'}).join('');
+ if(!contracts)contracts='<div class="empty">Все доступные контракты выполнены. Новые предложения скоро появятся.</div>';
+ let marketing='<div class="row"><div><b>Маркетинговая кампания</b><div class="tiny">Привлекает пользователей ко всем опубликованным моделям</div></div><b class="gold">$2,500</b></div><button class="btn" data-action="marketing" '+(s.money<2500||!s.models.some(m=>m.live)?'disabled':'')+'>📣 Запустить кампанию</button>';
+ let products=s.models.filter(m=>m.live).map(m=>'<div class="row"><div class="model"><div class="modelicon">'+types[m.type].icon+'</div><div class="model-info"><b>'+escapeHtml(m.name)+'</b><small>'+compact(m.users)+' пользователей · качество '+m.quality+'</small></div></div><b class="green">'+fmt(m.users*m.price/10000)+'/сек</b></div>').join('')||'<div class="empty">Опубликуй модель, чтобы выйти на рынок.</div>';
+ return head('Рынок','Клиенты, контракты и конкуренция за внимание пользователей')+
+ '<div class="hero"><span class="tag">GLOBAL AI MARKET</span><h2>Найди свою нишу</h2><p>Разные рынки требуют разного ИИ. Сильная специализированная модель может обойти дорогую универсальную.</p><div class="statline"><span>🏢 '+s.completed+' контрактов</span><span>👥 '+compact(totalUsers())+' клиентов</span><span>⭐ Репутация '+Math.floor(s.rep)+'</span></div></div>'+
+ card('Активные продукты',products)+card('Контракты компаний',contracts)+card('Продвижение',marketing);
+}
+const techs=[
+ {id:'rag',name:'RAG и базы знаний',icon:'📚',price:20,desc:'Улучшает точность ответов на специализированные вопросы.',effect:'Качество текстовых моделей +8'},
+ {id:'quant',name:'Квантизация моделей',icon:'🧊',price:28,desc:'Снижает вычислительные затраты при обслуживании.',effect:'Расходы на запросы −20%'},
+ {id:'safety',name:'AI Safety Lab',icon:'🛡️',price:32,desc:'Проверки безопасности, устойчивости и доверия.',effect:'Репутация +4, качество +4'},
+ {id:'multi',name:'Мультимодальное обучение',icon:'🌈',price:45,desc:'Связывает текст, изображения и голос.',effect:'Открывает новые сочетания возможностей'},
+ {id:'dist',name:'Распределённое обучение',icon:'🌐',price:60,desc:'Обучение больших моделей на нескольких узлах.',effect:'Снижает требования к свободной мощности на 20%'}
+];
+function research(){
+ return head('Research Lab','Открывай технологии, которые меняют возможности твоих моделей')+
+ '<div class="hero"><span class="tag">R&D DEPARTMENT</span><h2>Наука — твоё преимущество</h2><p>Исследовательские очки генерируются со временем. Нанимай учёных и выпускай модели, чтобы ускорить развитие технологий.</p><div class="big">'+s.research.toFixed(1)+' RP</div><div class="tiny">Research Points · скорость '+researchRate().toFixed(2)+' RP/сек</div></div>'+
+ card('Дерево технологий',techs.map(t=>'<div class="row"><div class="model"><div class="modelicon">'+t.icon+'</div><div class="model-info"><b>'+t.name+'</b><small>'+t.desc+'</small><small class="cyan">'+t.effect+'</small><small class="gold">Стоимость: '+t.price+' RP</small></div></div><button class="btn small '+(s.tech[t.id]?'good':'')+'" data-action="tech" data-id="'+t.id+'" '+(s.tech[t.id]||s.research<t.price?'disabled':'')+'>'+(s.tech[t.id]?'Открыто':'Изучить')+'</button></div>').join(''))+
+ '<div class="notice">🔬 Исследования дают долгосрочное преимущество. Сначала можно вложиться в качество, затем — в снижение стоимости эксплуатации и крупные мультимодальные модели.</div>';
+}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let html=s.tab==='home'?home():s.tab==='studio'?studio():s.tab==='compute'?compute():s.tab==='team'?team():s.tab==='market'?market():research();
+ $('page').innerHTML=html;
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
+ top();
+}
+function tab(t){s.tab=t;save();render();window.scrollTo(0,0)}
+function addNews(icon,text){s.news.push({icon,text,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});if(s.news.length>16)s.news.shift()}
+function startTraining(){
+ if(s.training){toast('Дождись завершения текущего обучения');return}
+ let name=($('modelname').value||'Nova Model '+s.modelSeq).trim().slice(0,28);
+ let type=document.querySelector('input[name="modeltype"]:checked').value;
+ let size=$('modelsize').value,dataset=$('dataset').value;
+ let costs={small:1800,medium:4200,large:9800},times={small:45000,medium:85000,large:140000},compute={small:70,medium:130,large:240};
+ let dataCost={basic:0,curated:1200,premium:3800},quality={basic:55,curated:72,premium:88};
+ let cost=costs[size]+dataCost[dataset],need=compute[size]-(s.tech.dist?Math.floor(compute[size]*.2):0);
+ if(s.money<cost){toast('Не хватает денег на обучение: нужно '+fmt(cost));return}
+ if(s.capacity-s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0)<need){toast('Не хватает свободных вычислительных мощностей. Улучши серверы.');tab('compute');return}
+ s.money-=cost;s.training={name,type,size,dataset,cost,need,quality:quality[dataset],duration:times[size],start:Date.now(),end:Date.now()+times[size]};addNews('🧠','Началось обучение модели '+name+'.');save();render();toast('Обучение запущено');
+}
+function finishTraining(){
+ if(!s.training)return;
+ let t=s.training, bonus=qualityBonus()+(s.tech.rag&&t.type==='chat'?8:0),score=Math.min(99,Math.round(t.quality+bonus+(t.size==='medium'?5:t.size==='large'?9:0)+Math.random()*5));
+ let typeCost={chat:.42,image:.58,voice:.5,agent:.72,code:.6};
+ s.models.push({id:s.modelSeq++,name:t.name,type:t.type,size:t.size,quality:score,users:0,price:Math.round((1.1+score/65)*types[t.type].base*100),compute:t.need,live:false,typeCost:typeCost[t.type]});
+ s.training=null;s.rep=Math.min(100,s.rep+2);s.research+=8;s.xp+=1100;
+ addNews('🎓','Модель '+t.name+' обучена. Качество: '+score+'/100.');checkLevel();save();render();toast('Модель готова! Проверь результаты и выпусти её.');
+}
+function checkLevel(){while(s.xp>=s.level*5000){s.xp-=s.level*5000;s.level++;s.money+=s.level*1200;addNews('🏆','Компания достигла уровня '+s.level+'. Бонус '+fmt(s.level*1200)+'.')}}
+function release(id){
+ let m=s.models.find(x=>x.id===Number(id));if(!m||m.live)return;
+ m.live=true;m.users=120+Math.round(m.quality*3.2);s.rep=Math.min(100,s.rep+4);s.research+=5;s.xp+=900;checkLevel();addNews('🚀','Модель '+m.name+' опубликована и вышла на рынок.');save();render();toast('Релиз состоялся! Первые пользователи уже здесь.');
+}
+function action(a,id){
+ if(a==='train'){startTraining();return}
+ if(a==='release'){release(id);return}
+ if(a==='hire'){
+  let r=roles.find(x=>x.id===id);if(!r)return;if(s.money<r.price){toast('Недостаточно средств');return}
+  s.money-=r.price;s.staff.push({role:r.id,roleName:r.name,icon:r.icon,salary:r.salary});addNews(r.icon,'В команду принят специалист: '+r.name+'.');save();render();toast('Сотрудник нанят');return
+ }
+ if(a==='upgrade'){
+  let u={gpu:{price:6500,cap:140},cluster:{price:22000,cap:420},cooling:{price:4800,cap:0}}[id];if(!u||s.money<u.price)return;
+  s.money-=u.price;if(id==='cooling'){s.cooling=true;s.servers=Math.max(1,s.servers-0.35)}else{s.capacity+=u.cap;s.servers++}
+  addNews('⚡','Инфраструктура улучшена: '+id+'.');save();render();toast('Инфраструктура улучшена');return
+ }
+ if(a==='tech'){
+  let t=techs.find(x=>x.id===id);if(!t||s.tech[id]||s.research<t.price)return;
+  s.research-=t.price;s.tech[id]=true;if(id==='safety')s.rep=Math.min(100,s.rep+4);
+  addNews(t.icon,'Исследование завершено: '+t.name+'.');save();render();toast('Новая технология открыта');return
+ }
+ if(a==='marketing'){
+  if(s.money<2500)return;s.money-=2500;s.marketing++;
+  s.models.filter(m=>m.live).forEach(m=>m.users=Math.round(m.users*1.32+100));
+  s.rep=Math.min(100,s.rep+2);s.xp+=500;checkLevel();addNews('📣','Маркетинговая кампания привлекла новых пользователей.');save();render();toast('Кампания запущена');return
+ }
+ if(a==='contract'){
+  let c=contractPool.find(x=>x.id===id);if(!c||s.contracts.includes(id))return;
+  let m=s.models.find(x=>x.live&&x.type===c.type&&x.quality>=c.min);if(!m){toast('Нет подходящей опубликованной модели');return}
+  s.contracts.push(id);s.completed++;s.money+=c.reward;s.rep=Math.min(100,s.rep+3);s.xp+=1300;s.research+=3;checkLevel();addNews('🤝','Контракт выполнен: '+c.name+'. Получено '+fmt(c.reward)+'.');save();render();toast('Контракт выполнен! +'+fmt(c.reward));return
+ }
+}
+function tick(){
+ let now=Date.now(),dt=Math.min(5,Math.max(0,(now-(s._tick||now))/1000));s._tick=now;
+ if(s.training&&now>=s.training.end){finishTraining();return}
+ let demand=s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0),factor=demand>s.capacity?Math.max(.35,s.capacity/demand):1;
+ s.models.forEach(m=>{if(m.live){let growth=1+(staffCount('sales')*.0015)+(s.marketing*.0001);m.users=Math.min(2000000,m.users+(0.22+staffCount('sales')*.12)*growth*factor*dt);}});
+ s.money+=incomeRate()*dt;
+ s.research+=researchRate()*dt;
+ if(demand>s.capacity&&Math.random()<.08){s.rep=Math.max(0,s.rep-.1);if(Math.random()<.15){addNews('⚠️','Перегрузка серверов: часть запросов обрабатывается медленно.');if(s.tab==='home')render()}}
+ if(incomeRate()<-20&&s.money<0){s.money=0;s.rep=Math.max(0,s.rep-.04)}
+ if(s.money<0)s.money=0;
+ if(now-(s._save||0)>5000){s._save=now;save()}
+ top();
+ let pct=$('trainpct');if(pct)pct.textContent=trainingPercent()+'%';
+ let bars=document.querySelectorAll('.progress i');if(s.training&&s.tab==='studio'){let bar=document.querySelector('.panel .progress i');if(bar)bar.style.width=trainingPercent()+'%'}
+}
+function init(){
+ let now=Date.now(),away=Math.min(4*60*60*1000,Math.max(0,now-(s.last||now)));
+ if(away>60000){let gain=Math.max(0,incomeRate())*away/1000*.65;s.money+=gain;if(gain>1){addNews('🌙','Пока тебя не было, компания заработала '+fmt(gain)+'.');toast('Офлайн доход: +'+fmt(gain))}}
+ if(s.training&&now>=s.training.end)finishTraining();
+ s.last=now;save();render();
+}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)tab(b.dataset.tab)});
+$('page').addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b&&!b.disabled)action(b.dataset.action,b.dataset.id)});
+$('page').addEventListener('change',e=>{if(['modelsize','dataset'].includes(e.target.id)){let size=$('modelsize').value,dataset=$('dataset').value;let costs={small:1800,medium:4200,large:9800},times={small:45,medium:85,large:140},data={basic:0,curated:1200,premium:3800},need={small:70,medium:130,large:240};let el=$('trainestimate');if(el)el.textContent='Оценка стоимости: '+fmt(costs[size]+data[dataset])+' · время: '+times[size]+' сек. · требуется '+need[size]+' CU';}if(e.target.name==='modeltype'){document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x.contains(e.target))) }});
+window.addEventListener('error',e=>{let p=$('page');if(p&&!p.innerHTML.includes('Ошибка интерфейса'))p.insertAdjacentHTML('afterbegin','<div class="notice red">Ошибка интерфейса. Перезагрузи игру. Прогресс сохранён, если сохранение было доступно.</div>')});
+init();setInterval(tick,1000);
+})();
+</script>
+</body></html>
