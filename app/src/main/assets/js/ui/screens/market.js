@@ -1,3 +1,10 @@
+function worldCommandCenter(){
+ let policies=[['balanced','Баланс'],['growth','Агрессивный рост'],['safety','Безопасность'],['research','Научный рывок']];
+ let buttons=policies.map(p=>'<button class="btn small '+(s.world.policy===p[0]?'good':'')+'" data-action="policy" data-id="'+p[0]+'">'+p[1]+'</button>').join('');
+ let event=s.world.active?'<div class="notice"><b>'+s.world.active.title+'</b><p>'+s.world.active.desc+'</p>'+s.world.active.choices.map((x,i)=>'<button class="btn small" data-action="worldChoice" data-id="'+i+'">'+x.label+'</button>').join(' ')+'</div>':'<div class="tiny">Случайные кризисы и возможности появляются по мере развития компании.</div>';
+ return card('Штаб-квартира · Совет директоров','<div class="grid2"><div class="tile"><b>Доверие</b><strong>'+s.world.trust+'/100</strong><small>Партнёры и регуляторы</small></div><div class="tile"><b>Победы в бенчмарках</b><strong>'+s.world.wins+'</strong><small>Мировые соревнования ИИ</small></div></div><p class="tiny">Стратегия компании</p><div class="row wrap">'+buttons+'</div>'+event)+
+ card('Мировые AI-бенчмарки','<p>Выставь лучшую опубликованную модель против лидеров рынка. Победа приносит деньги, RP и репутацию.</p><div class="row"><span>Побед</span><b class="gold">'+s.world.wins+'</b></div><button class="btn" data-action="tournament" '+(!s.models.some(m=>m.live)?'disabled':'')+'>Участвовать в соревновании</button><div class="tiny">Перезарядка — 60 секунд</div>');
+}
 'use strict';
 function market(){
  let contracts=contractPool.filter(c=>!s.contracts.includes(c.id)).map(c=>{let eligible=(!c.req||hasTech(c.req))&&s.models.some(m=>m.live&&m.type===c.type&&m.quality>=c.min);return '<div class="row"><div class="model"><div class="modelicon">'+types[c.type].icon+'</div><div class="model-info"><b>'+c.name+'</b><small>'+c.desc+'</small><small class="gold">Награда '+fmt(c.reward)+' · качество от '+c.min+'</small></div></div><button class="btn small" data-action="contract" data-id="'+c.id+'" '+(!eligible?'disabled':'')+'>Взять</button></div>'}).join('');
@@ -9,7 +16,7 @@ function market(){
  let sectors=marketSectors.map(x=>{let owned=!!s.marketSectors[x.id],m=s.models.find(z=>z.live&&z.type===x.type&&z.quality>=x.min);return '<div class="row"><div class="model"><div class="modelicon">'+types[x.type].icon+'</div><div class="model-info"><b>'+x.name+'</b><small>'+x.desc+'</small><small class="gold">Инвестиция '+fmt(x.cost)+' · требуется качество '+x.min+'+</small></div></div><button class="btn small '+(owned?'good':'')+'" data-action="sector" data-id="'+x.id+'" '+(owned||!m||s.money<x.cost?'disabled':'')+'>'+(owned?'Открыт':!m?'Нужна модель':'Открыть')+'</button></div>'}).join('');
  return head('Рынок','Пять направлений роста, контракты и борьба за долю рынка')+
  '<div class="hero"><span class="tag">GLOBAL AI MARKET</span><h2>Займи свою нишу</h2><p>Конкуренты развиваются независимо от тебя. Выбирай отрасли, инвестируй в выход на рынок и наращивай аудиторию.</p><div class="statline"><span>'+s.completed+' контрактов</span><span>'+compact(totalUsers())+' клиентов</span><span>Репутация '+Math.floor(s.rep)+'</span></div></div>'+
- card('🗺️ Регионы',regionList())+card('Доля мирового рынка',leaderboard)+card('Новые отрасли',sectors)+card('Активные продукты',products)+card('Контракты компаний',contracts)+card('Продвижение',marketing);
+ card('🗺️ Регионы',regionList())+worldCommandCenter()+card('Доля мирового рынка',leaderboard)+card('Новые отрасли',sectors)+card('Активные продукты',products)+card('Контракты компаний',contracts)+card('Продвижение',marketing);
 }
 
 function regionList(){
