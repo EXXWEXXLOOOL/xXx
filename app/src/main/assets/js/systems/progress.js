@@ -70,3 +70,64 @@ function performPrestige(){
  const achievements=old.achievements.slice();s=newGame();s.frontier=frontier;s.capacity+=((frontier.compute||0)*180);s.prestige=meta;s.achievements=achievements;s.stats=career;s.money+=meta.upgrades.capital*5000;s.tab='profile';
  addNews('✦','Престиж '+nextCount+' достигнут! Получено '+reward+' очк. престижа. Компания начинает новую эпоху.');save();render();toast('Престиж получен · +'+reward+' очк. престижа');
 }
+
+ 
+// Динамический мир: кризисы, выборы совета и глобальные соревнования
+const worldEventPool=[
+ {id:'leak',title:'Утечка данных',desc:'В сеть попали фрагменты внутреннего датасета. Пресса требует объяснений.',choices:[['Раскрыть расследование','transparency'],['Замять инцидент','coverup'],['Нанять аудиторов','audit']]},
+ {id:'blackout',title:'Сбой энергосети',desc:'Региональный дата-центр потерял стабильное питание. Нужно быстро решить проблему.',choices:[['Арендовать резервные мощности','rent'],['Остановить часть обучения','shutdown'],['Экстренно чинить сеть','repair']]},
+ {id:'viral',title:'Вирусный запуск',desc:'Независимый обзор сделал одну из твоих моделей популярной. Спрос резко вырос.',choices:[['Запустить кампанию','viral'],['Открыть доступ исследователям','open'],['Сдержать рост ради стабильности','stable']]},
+ {id:'regulator',title:'Проверка регулятора',desc:'Регулятор запросил документы о безопасности и обработке пользовательских данных.',choices:[['Полное сотрудничество','cooperate'],['Оспорить требования','contest'],['Заказать внешний аудит','audit']]},
+ {id:'discovery',title:'Неожиданное открытие',desc:'Исследователь заметил необычное поведение модели. Возможно, это научный прорыв.',choices:[['Выделить вычислительные ресурсы','breakthrough'],['Опубликовать наблюдения','publish'],['Остановить эксперимент','stop']]}
+];
+function updateWorldEvents(now){
+ if(!s.world.active&&now>=(s.world.nextAt||0)){
+  let e=worldEventPool[Math.floor(Math.random()*worldEventPool.length)];
+  s.world.active={id:e.id,title:e.title,desc:e.desc,choices:e.choices.map(x=>({label:x[0],effect:x[1]})),expires:now+120000};
+  s.world.nextAt=now+150000+Math.random()*120000;addNews('⚡','Событие: '+e.title+'. Решение ждёт в штабе.');if(s.tab==='home'||s.tab==='market')render();
+ }
+ if(s.world.active&&now>s.world.active.expires){s.world.active=null;s.world.trust=Math.max(0,s.world.trust-2);addNews('⚠','Время на решение кризиса истекло. Доверие −2.');save();if(s.tab==='home'||s.tab==='market')render();}
+}
+function resolveWorldEvent(index){
+ let e=s.world.active;if(!e||!e.choices[index])return;let fx=e.choices[index].effect,models=s.models.filter(m=>m.live);
+ const result={
+ transparency:()=>{s.money-=Math.min(s.money,9000);s.world.trust+=8;s.rep=Math.min(100,s.rep+5);},
+ coverup:()=>{s.money+=12000;s.world.trust=Math.max(0,s.world.trust-12);s.rep=Math.max(0,s.rep-5);},
+ audit:()=>{s.money-=Math.min(s.money,6500);s.world.trust+=12;s.rep=Math.min(100,s.rep+3);},
+ rent:()=>{s.money-=Math.min(s.money,11000);s.capacity+=90;},
+ shutdown:()=>{s.rep=Math.max(0,s.rep-2);s.money+=3500;},
+ repair:()=>{s.money-=Math.min(s.money,4500);s.capacity+=45;},
+ viral:()=>{models.forEach(m=>m.users=Math.round(m.users*1.18+250));s.rep=Math.min(100,s.rep+3);s.money-=Math.min(s.money,2500);},
+ open:()=>{s.research+=18;s.world.trust+=5;},
+ stable:()=>{s.money+=5000;s.world.trust+=3;},
+ cooperate:()=>{s.money-=Math.min(s.money,5000);s.world.trust+=10;s.rep=Math.min(100,s.rep+4);},
+ contest:()=>{s.money+=7000;s.world.trust=Math.max(0,s.world.trust-8);},
+ breakthrough:()=>{s.research+=35;s.world.experiments++;if(models.length){let m=models.sort((a,b)=>b.quality-a.quality)[0];m.quality=Math.min(99,m.quality+2);}},
+ publish:()=>{s.research+=20;s.rep=Math.min(100,s.rep+2);s.world.trust+=4;},
+ stop:()=>{s.money+=2500;s.world.trust+=2;}
+ };
+ (result[fx]||(()=>{}))();s.world.trust=Math.max(0,Math.min(100,s.world.trust));s.world.active=null;s.xp+=650;checkLevel();addNews('✦','Решение принято: '+e.title+'.');save();render();toast('Решение принято');
+}
+function setBoardPolicy(id){
+ if(!['balanced','growth','safety','research'].includes(id))return;
+ s.world.policy=id;let names={balanced:'Сбалансированная стратегия',growth:'Агрессивный рост',safety:'Безопасность прежде всего',research:'Научный прорыв'};
+ addNews('🏛','Совет директоров утвердил стратегию: '+names[id]+'.');save();render();toast('Стратегия обновлена');
+}
+function runWorldTournament(){
+ if(Date.now()-(s.world.lastTournament||0)<60000){toast('Следующий мировой бенчмарк через '+Math.ceil((60000-(Date.now()-s.world.lastTournament))/1000)+' сек.');return}
+ let candidates=s.models.filter(m=>m.live);if(!candidates.length){toast('Нужна опубликованная модель');return}
+ let model=candidates.sort((a,b)=>b.quality-a.quality)[0],rival=(s.rivals||[]).slice().sort((a,b)=>b.quality-a.quality)[0],score=Math.min(100,model.quality+(hasTech('autoeval')?3:0)+(s.world.policy==='research'?2:0)),opponent=Math.min(98,52+rival.quality*.42+Math.random()*18);
+ s.world.lastTournament=Date.now();
+ if(score>=opponent){s.world.wins++;let cash=12000+score*180; s.money+=cash;s.research+=12;s.rep=Math.min(100,s.rep+2);s.xp+=1800;addNews('🏆','Победа в мировом AI-бенчмарке! '+model.name+' набрала '+score.toFixed(1)+' балла.');toast('Победа! +'+fmt(cash)+' · +12 RP');}
+ else{s.money+=2500;s.research+=5;addNews('◈','Бенчмарк проигран: '+score.toFixed(1)+' против '+opponent.toFixed(1)+'. Получены данные для анализа.');toast('Поражение, но получено +5 RP')}
+ checkLevel();save();render();
+}
+function runSecretExperiment(){
+ if(s.money<25000||s.research<20){toast('Нужно $25 000 и 20 RP');return}
+ if(!s.models.length){toast('Сначала обучи хотя бы одну модель');return}
+ s.money-=25000;s.research-=20;s.world.experiments++;let roll=Math.random();
+ if(roll<.58){let m=s.models.slice().sort((a,b)=>b.quality-a.quality)[0];let boost=2+Math.floor(Math.random()*4);m.quality=Math.min(99,m.quality+boost);s.rep=Math.min(100,s.rep+2);s.world.trust=Math.min(100,s.world.trust+3);s.research+=12;addNews('✦','Секретный эксперимент успешен: '+m.name+' улучшена на '+boost+' пунктов качества.');toast('Технологический прорыв! +'+boost+' качества');}
+ else if(roll<.83){s.research+=8;s.world.trust=Math.max(0,s.world.trust-2);addNews('⚠','Эксперимент не дал прорыва, но команда собрала новые данные.');toast('Нейтральный результат · +8 RP')}
+ else{s.rep=Math.max(0,s.rep-4);s.world.trust=Math.max(0,s.world.trust-6);addNews('⚠','Секретный эксперимент вызвал нестабильность. Репутация −4.');toast('Эксперимент провалился · репутация −4')}
+ save();render();
+}
