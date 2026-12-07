@@ -20,7 +20,7 @@ function tick(){
 }
 function init(){
  let now=Date.now(),away=Math.min(4*60*60*1000,Math.max(0,now-(s.last||now)));
- if(away>60000){let gain=Math.max(0,incomeRate())*away/1000*.65;s.money+=gain;if(gain>1){addNews('🌙','Пока тебя не было, компания заработала '+fmt(gain)+'.');toast('Офлайн доход: +'+fmt(gain))}}
+ if(away>60000){let gain=Math.max(0,incomeRate())*away/1000*(.65+(s.prestige?.upgrades?.offline||0)*.07);s.money+=gain;if(gain>1){addNews('🌙','Пока тебя не было, компания заработала '+fmt(gain)+'.');toast('Офлайн доход: +'+fmt(gain))}}
  if(s.training){advanceTraining(Math.min(now,s.training.end));if(now>=s.training.end)finishTraining();}
  s.last=now;save();render();}
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b){playSound('tap');tab(b.dataset.tab)}});
