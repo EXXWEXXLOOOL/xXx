@@ -3,6 +3,8 @@ name: Build Android APK
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +36,7 @@ jobs:
 
       - name: Validate game JavaScript
         run: |
-          sed -n '/<script>/,/<\/script>/p' app/src/main/assets/index.html | sed '1d;$d' > /tmp/game.js
-          node --check /tmp/game.js
+          find app/src/main/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
