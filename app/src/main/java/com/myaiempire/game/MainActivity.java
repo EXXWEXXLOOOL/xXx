@@ -1,27 +1,36 @@
 package com.myaiempire.game;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.webkit.WebChromeClient;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.view.View;
-import android.graphics.Color;
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
-public class MainActivity extends Activity {
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.ComponentActivity;
+import androidx.webkit.WebViewAssetLoader;
+
+public class MainActivity extends ComponentActivity {
     private WebView webView;
+    private WebViewAssetLoader assetLoader;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setStatusBarColor(Color.rgb(8, 14, 28));
         getWindow().setNavigationBarColor(Color.rgb(8, 14, 28));
-        getWindow().getDecorView().setSystemUiVisibility(0);
+
+        assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(8, 14, 28));
@@ -29,35 +38,64 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
-        settings.setAllowFileAccess(true);
+        settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+        });
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
         setContentView(webView);
-        webView.loadUrl("file:///android_asset/index.html");
-    }
+        webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
 
-    @Override
-    public void onBackPressed() {
-        if (webView == null) {
-            super.onBackPressed();
-            return;
-        }
-        // Сначала игра пытается вернуться на главный экран, и только потом приложение закрывается
-        webView.evaluateJavascript("window.handleBack ? handleBack() : false", value -> {
-            if (!"true".equals(value)) finish();
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (webView == null) {
+                    finish();
+                    return;
+                }
+                webView.evaluateJavascript("window.handleBack ? handleBack() : false", value -> {
+                    if (!"true".equals(value)) finish();
+                });
+            }
         });
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
-        if (webView != null) webView.evaluateJavascript("window.save && save()", null);
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.onResume();
     }
 
-    /** Мост для JS: вибрация по шаблону "30,40,30" (вибрация, пауза, вибрация...) */
+    @Override
+    protected void onPause() {
+        if (webView != null) {
+            webView.evaluateJavascript("window.save && save()", null);
+            webView.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.stopLoading();
+            webView.removeJavascriptInterface("AndroidBridge");
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+
+    /** JS bridge for vibration patterns such as "30,40,30". */
     public static class AndroidBridge {
         private final Vibrator vibrator;
 
