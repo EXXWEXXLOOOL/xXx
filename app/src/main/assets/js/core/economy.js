@@ -8,10 +8,11 @@ function operatingEfficiency(){return Math.min(.42,staffCount('ops')*.08+(s.cool
 function requestCostFactor(){return (hasTech('quant')?.8:1)*(hasTech('compiler')?.9:1)*(s.lab.cache?.82:1)*(s.lab.distill?.92:1)*(1-operatingEfficiency())}
 function modelDemand(m){let sizeFactor=Math.max(.7,Math.min(2.4,(m.compute||70)/70));return Math.max(0,Math.ceil(m.users/4*(m.type==='agent'?1.5:m.type==='image'?1.35:1)*sizeFactor))}
 function incomeRate(){
- let revenue=0,cost=payroll()+s.servers*0.24*(hasTech('compiler')?.9:1)*(s.cooling ? 0.78 : 1)*(1-(s.infra.power||0)*.035);
+ let revenue=0,cost=payroll()+s.servers*0.24*(hasTech('compiler')?.9:1)*(s.cooling ? 0.78 : 1)*(1-Math.min(.3,(s.infra.power||0)*.035+(s.infra.renewable||0)*.06))+(s.infra.sites||[]).reduce((a,id)=>a+((regions.find(r=>r.id===id)||{}).siteUpkeep||0),0)+(s.infra.cloud||0)*1.15+Object.keys(s.regions||{}).filter(id=>id!=='home'&&s.regions[id]).length*.18;
  s.models.forEach(m=>{if(m.live){revenue+=m.users*m.price/10000;cost+=m.users*m.typeCost/10000*requestCostFactor()}});
  if(hasTech('agi'))revenue*=1.15;
  revenue*=1+regionBonus('revenue');
+ revenue*=1-Math.min(.24,regionBonus('tax')*(1-Math.min(.5,(s.infra.security||0)*.08)));
  return revenue-cost;
 }
 function valuation(){return Math.max(12000,s.money*1.2+s.rep*900+s.users*5+s.models.length*2200)}
@@ -34,3 +35,6 @@ function techTypeBonus(type,architecture){
 // Бонусы от открытых регионов: growth, revenue или userCap
 function regionBonus(key){return regions.reduce((a,r)=>a+(s.regions&&s.regions[r.id]?r[key]||0:0),0)}
 function userCap(){return Math.round(2000000*(1+regionBonus('userCap')))}
+function regionalSites(){return (s.infra.sites||[]).length}
+function siteCapacity(){return (s.infra.sites||[]).reduce((a,id)=>a+((regions.find(r=>r.id===id)||{}).siteCap||0),0)}
+function infrastructureReliability(){return Math.min(98,92+(s.infra.security||0)*1.5+(s.infra.sites||[]).length*1.2)}
