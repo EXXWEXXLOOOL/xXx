@@ -34,6 +34,22 @@ function trackStats(dt,income){
 }
 
 // Престиж: сброс текущей компании в обмен на постоянный прогресс
+const frontierProjects=[
+ {id:'foundation',name:'Foundation Consortium',desc:'Совместные фундаментальные модели и исследовательские датасеты',effect:'Качество обучения +1.5 за уровень; время обучения −2.5%',money:[50000,250000,900000],rp:[60,180,450],level:[15,30,50],prestige:[0,1,2],quality:[70,82,92]},
+ {id:'compute',name:'Global Compute Network',desc:'Международная сеть вычислительных центров',effect:'+180 CU к стартовой мощности после каждого престижа',money:[80000,320000,1100000],rp:[80,220,520],level:[20,35,55],prestige:[0,1,2],quality:[0,0,0]},
+ {id:'platform',name:'AI Platform',desc:'Единая платформа API, интеграций и корпоративных клиентов',effect:'+4% дохода от моделей за уровень',money:[65000,280000,950000],rp:[70,200,480],level:[18,34,52],prestige:[0,1,2],quality:[0,0,0]},
+ {id:'safety',name:'AI Safety Institute',desc:'Независимые испытания, аудит и надёжность моделей',effect:'Эксплуатационные расходы −3% за уровень',money:[55000,240000,850000],rp:[90,240,560],level:[22,38,58],prestige:[0,1,2],quality:[75,86,94]},
+ {id:'academy',name:'AI Academy',desc:'Подготовка исследователей и открытая научная программа',effect:'+8% скорости получения RP за уровень',money:[45000,210000,780000],rp:[55,170,420],level:[16,32,50],prestige:[0,1,2],quality:[0,0,0]}
+];
+function frontierStatus(p){let lv=s.frontier[p.id]||0,i=lv,modelQuality=Math.max(0,...s.models.map(m=>m.quality||0));return {level:lv,max:3,unlocked:s.level>=p.level[i]&&s.prestige.count>=p.prestige[i]&&modelQuality>=p.quality[i],money:p.money[i],rp:p.rp[i],quality:p.quality[i]};}
+function investFrontier(id){
+ let p=frontierProjects.find(x=>x.id===id);if(!p)return;let st=frontierStatus(p);if(st.level>=3){toast('Проект полностью завершён');return}
+ if(!st.unlocked){toast('Не выполнены требования следующего этапа');return}
+ if(s.money<st.money||s.research<st.rp){toast('Нужно '+fmt(st.money)+' и '+st.rp+' RP');return}
+ s.money-=st.money;s.research-=st.rp;s.frontier[id]=st.level+1;
+ if(id==='compute')s.capacity+=180;
+ s.xp+=1800;checkLevel();addNews('✦','Этап проекта завершён: '+p.name+' · '+(st.level+1)+'/3');save();render();toast('Проект улучшен: '+p.name);
+}
 const prestigeNames=['Startup Prestige','AI Pioneer','Tech Empire','AI Titan','AGI Legacy'];
 function prestigeThreshold(){return s.prestige.count<5?[10,25,50,100,200][s.prestige.count]:200+(s.prestige.count-4)*100}
 function prestigeReward(){return 1+Math.floor(s.prestige.count/2)}
@@ -50,7 +66,7 @@ function performPrestige(){
  if(!confirm('Престиж перезапустит компанию: деньги, модели, сотрудников, технологии, регионы и инфраструктура будут сброшены. Престижные очки, улучшения и достижения сохранятся. Продолжить?'))return;
  const old=s,reward=prestigeReward(),nextCount=old.prestige.count+1;
  const career=Object.assign({},old.stats,{startedAt:old.stats.startedAt||Date.now()});
- const meta={count:nextCount,points:old.prestige.points+reward,totalLevels:(old.prestige.totalLevels||0)+old.level,upgrades:Object.assign({},old.prestige.upgrades)};
- const achievements=old.achievements.slice();s=newGame();s.prestige=meta;s.achievements=achievements;s.stats=career;s.money+=meta.upgrades.capital*5000;s.tab='profile';
+ const frontier=Object.assign({},old.frontier);const meta={count:nextCount,points:old.prestige.points+reward,totalLevels:(old.prestige.totalLevels||0)+old.level,upgrades:Object.assign({},old.prestige.upgrades)};
+ const achievements=old.achievements.slice();s=newGame();s.frontier=frontier;s.capacity+=((frontier.compute||0)*180);s.prestige=meta;s.achievements=achievements;s.stats=career;s.money+=meta.upgrades.capital*5000;s.tab='profile';
  addNews('✦','Престиж '+nextCount+' достигнут! Получено '+reward+' очк. престижа. Компания начинает новую эпоху.');save();render();toast('Престиж получен · +'+reward+' очк. престижа');
 }
