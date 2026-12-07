@@ -37,12 +37,10 @@ function startTraining(){
  let size=$('modelsize').value,dataset=$('dataset').value,architecture=$('architecture').value,objective=$('objective').value,dataprep=$('dataprep').value;
  let quote=trainingQuote({size,dataset,architecture,objective,dataprep});
  if(quote.reason){toast('Эта опция заблокирована: '+quote.reason);return}
- let costs={small:1800,medium:4200,large:9800},times={small:45000,medium:85000,large:140000},compute={small:70,medium:130,large:240};
- let dataCost={basic:0,curated:1200,premium:3800},quality={basic:55,curated:72,premium:88};
+ let quality={basic:55,curated:72,premium:88};
  let need=quote.need,cost=quote.cost,duration=quote.duration;
  if(s.money<cost){toast('Не хватает денег на обучение: нужно '+fmt(cost));return}
  if(s.capacity-s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0)<need){toast('Не хватает свободных вычислительных мощностей. Улучши серверы.');tab('compute');return}
- let duration=Math.max(12000,Math.round(times[size]*(architecture==='moe'?1.18:architecture==='diffusion'?1.25:1)*(objective==='efficient'?.72:objective==='preference'?1.15:1)*(1-(s.prestige?.upgrades?.training||0)*.05)*(1-(s.frontier?.foundation||0)*.025)));
  s.money-=cost;s.training={name,type,size,dataset,architecture,objective,dataprep,cost,need,quality:quality[dataset]+Math.round((s.dataQuality-58)*.12)+(s.datasets.clean||0)*.7+(s.datasets.domain||0)*1.2+(s.datasets.synthetic||0)*.8+(dataprep==='dedup'?3:dataprep==='balanced'?4:dataprep==='synthetic'?5:0),duration,start:Date.now(),end:Date.now()+duration,lr:0.001,optimizer:'Adam',steps:0,loss:1.25,valLoss:1.32,accuracy:8,history:[1.25],overfit:0,lastStep:Date.now()};addNews('🧠','Началось обучение модели '+name+'. Подбери параметры прямо в Training Lab.');save();render();toast('Обучение запущено');
  emit('train_start');
 }
