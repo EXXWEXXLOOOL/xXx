@@ -11,6 +11,7 @@ function incomeRate(){
  let revenue=0,cost=payroll()+s.servers*0.24*(hasTech('compiler')?.9:1)*(s.cooling ? 0.78 : 1)*(1-(s.infra.power||0)*.035);
  s.models.forEach(m=>{if(m.live){revenue+=m.users*m.price/10000;cost+=m.users*m.typeCost/10000*requestCostFactor()}});
  if(hasTech('agi'))revenue*=1.15;
+ revenue*=1+regionBonus('revenue');
  return revenue-cost;
 }
 function valuation(){return Math.max(12000,s.money*1.2+s.rep*900+s.users*5+s.models.length*2200)}
@@ -29,3 +30,7 @@ function techTypeBonus(type,architecture){
  if(architecture==='multimodal'&&hasTech('multi'))b+=4;
  return b;
 }
+
+// Бонусы от открытых регионов: growth, revenue или userCap
+function regionBonus(key){return regions.reduce((a,r)=>a+(s.regions&&s.regions[r.id]?r[key]||0:0),0)}
+function userCap(){return Math.round(2000000*(1+regionBonus('userCap')))}

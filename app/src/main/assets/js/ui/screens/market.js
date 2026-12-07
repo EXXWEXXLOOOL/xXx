@@ -9,5 +9,15 @@ function market(){
  let sectors=marketSectors.map(x=>{let owned=!!s.marketSectors[x.id],m=s.models.find(z=>z.live&&z.type===x.type&&z.quality>=x.min);return '<div class="row"><div class="model"><div class="modelicon">'+types[x.type].icon+'</div><div class="model-info"><b>'+x.name+'</b><small>'+x.desc+'</small><small class="gold">Инвестиция '+fmt(x.cost)+' · требуется качество '+x.min+'+</small></div></div><button class="btn small '+(owned?'good':'')+'" data-action="sector" data-id="'+x.id+'" '+(owned||!m||s.money<x.cost?'disabled':'')+'>'+(owned?'Открыт':!m?'Нужна модель':'Открыть')+'</button></div>'}).join('');
  return head('Рынок','Пять направлений роста, контракты и борьба за долю рынка')+
  '<div class="hero"><span class="tag">GLOBAL AI MARKET</span><h2>Займи свою нишу</h2><p>Конкуренты развиваются независимо от тебя. Выбирай отрасли, инвестируй в выход на рынок и наращивай аудиторию.</p><div class="statline"><span>'+s.completed+' контрактов</span><span>'+compact(totalUsers())+' клиентов</span><span>Репутация '+Math.floor(s.rep)+'</span></div></div>'+
- card('Доля мирового рынка',leaderboard)+card('Новые отрасли',sectors)+card('Активные продукты',products)+card('Контракты компаний',contracts)+card('Продвижение',marketing);
+ card('🗺️ Регионы',regionList())+card('Доля мирового рынка',leaderboard)+card('Новые отрасли',sectors)+card('Активные продукты',products)+card('Контракты компаний',contracts)+card('Продвижение',marketing);
+}
+
+function regionList(){
+ let hasLive=s.models.some(m=>m.live);
+ let bonus='<div class="row"><span>Бонус регионов</span><b class="green">рост +'+Math.round(regionBonus('growth')*100)+'% · доход +'+Math.round(regionBonus('revenue')*100)+'%</b></div>';
+ return bonus+regions.map(r=>{let open=!!s.regions[r.id],techOk=!r.req||hasTech(r.req),repOk=s.rep>=r.rep;
+  let why=open?'':!techOk?'Нужна '+techById(r.req).name:!repOk?'Репутация '+r.rep+'+':!hasLive?'Нужна модель':s.money<r.cost?fmt(r.cost):'';
+  let effect=r.id==='home'?'Базовый рынок':'Рост +'+Math.round(r.growth*100)+'% · доход +'+Math.round(r.revenue*100)+'% · лимит +'+Math.round(r.userCap*100)+'%';
+  return '<div class="row"><div class="model"><div class="modelicon">'+r.icon+'</div><div class="model-info"><b>'+r.name+'</b><small>'+r.desc+'</small><small class="cyan">'+effect+'</small>'+(open||r.id==='home'?'':'<small class="gold">'+fmt(r.cost)+' · репутация '+r.rep+'+</small>')+'</div></div>'+
+   '<button class="btn small '+(open?'good':'')+'" data-action="region" data-id="'+r.id+'" '+(open||!techOk||!repOk||!hasLive||s.money<r.cost?'disabled':'')+'>'+(open?'Открыт':why||'Открыть')+'</button></div>'}).join('');
 }

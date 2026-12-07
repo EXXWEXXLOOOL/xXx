@@ -6,8 +6,8 @@ function advanceTraining(now){let t=s.training;if(!t)return;let dt=Math.min(3,Ma
 function trainingPercent(){if(!s.training)return 0;return Math.min(99,Math.max(0,100-(s.training.end-Date.now())/s.training.duration*100))}
 function buyLab(id){let x=labUpgrades.find(z=>z.id===id);if(!x||s.lab[id]||s.money<x.cost||s.research<x.rp)return;s.money-=x.cost;s.research-=x.rp;s.lab[id]=true;if(id==='alignment')s.rep=Math.min(100,s.rep+5);addNews('🔬','Открыта лабораторная технология: '+x.name+'.');save();render();toast('Лабораторная технология открыта');}
 function buyDataset(id){let x={clean:{cost:2600,rp:4},domain:{cost:5200,rp:8},synthetic:{cost:7400,rp:12}}[id];if(!x||s.money<x.cost||s.research<x.rp)return;s.money-=x.cost;s.research-=x.rp;s.datasets[id]=(s.datasets[id]||0)+1;s.dataQuality=Math.min(100,s.dataQuality+(id==='clean'?2:id==='domain'?3:2));addNews('▤','Корпус данных улучшен: '+id+'.');save();render();toast('Качество данных улучшено');}
-function runBenchmark(id){let m=s.models.find(x=>x.id===Number(id));if(!m||s.money<850||s.research<1){toast('Нужно $850 и 1 RP для тестового прогона');return;}s.money-=850;s.research-=1;m.benchmarks=(m.benchmarks||0)+1;let gain=Math.max(0,Math.min(2,Math.floor((100-m.quality)/22)))+(hasTech('autoeval')?2:0);m.quality=Math.min(99,m.quality+gain);s.xp+=180;addNews('✓','Benchmark завершён для '+m.name+': качество '+m.quality+'/100.');checkLevel();save();render();toast('Тесты завершены · +'+gain+' к качеству');}
-function fineTune(id){let m=s.models.find(x=>x.id===Number(id));if(!m||s.money<Math.round(2200+m.quality*55)||s.research<5){toast('Дообучение требует денег и 5 RP');return;}let cost=Math.round(2200+m.quality*55);s.money-=cost;s.research-=5;m.quality=Math.min(99,m.quality+Math.max(1,Math.round((100-m.quality)*.12)+(s.lab.alignment?2:0)));m.version=(m.version||1)+1;m.compute=Math.min(Math.round((m.baseCompute||(m.baseCompute=m.compute))*1.6),Math.round(m.compute*1.08));if(m.live)m.price=Math.round(m.price*1.04);s.xp+=450;addNews('↗','Выпущена новая версия '+m.name+' v'+m.version+'.');checkLevel();save();render();toast('Модель дообучена · версия '+m.version);}
+function runBenchmark(id){let m=s.models.find(x=>x.id===Number(id));if(!m||s.money<850||s.research<1){toast('Нужно $850 и 1 RP для тестового прогона');return;}s.money-=850;s.research-=1;m.benchmarks=(m.benchmarks||0)+1;emit('benchmark');let gain=Math.max(0,Math.min(2,Math.floor((100-m.quality)/22)))+(hasTech('autoeval')?2:0);m.quality=Math.min(99,m.quality+gain);s.xp+=180;addNews('✓','Benchmark завершён для '+m.name+': качество '+m.quality+'/100.');checkLevel();save();render();toast('Тесты завершены · +'+gain+' к качеству');}
+function fineTune(id){let m=s.models.find(x=>x.id===Number(id));if(!m||s.money<Math.round(2200+m.quality*55)||s.research<5){toast('Дообучение требует денег и 5 RP');return;}let cost=Math.round(2200+m.quality*55);s.money-=cost;s.research-=5;m.quality=Math.min(99,m.quality+Math.max(1,Math.round((100-m.quality)*.12)+(s.lab.alignment?2:0)));m.version=(m.version||1)+1;emit('finetune');m.compute=Math.min(Math.round((m.baseCompute||(m.baseCompute=m.compute))*1.6),Math.round(m.compute*1.08));if(m.live)m.price=Math.round(m.price*1.04);s.xp+=450;addNews('↗','Выпущена новая версия '+m.name+' v'+m.version+'.');checkLevel();save();render();toast('Модель дообучена · версия '+m.version);}
 function startTraining(){
  if(s.training){toast('Дождись завершения текущего обучения');return}
  let name=($('modelname').value||'Nova Model '+s.modelSeq).trim().slice(0,28);
@@ -22,6 +22,7 @@ function startTraining(){
  if(s.capacity-s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0)<need){toast('Не хватает свободных вычислительных мощностей. Улучши серверы.');tab('compute');return}
  let duration=Math.round(times[size]*(architecture==='moe'?1.18:architecture==='diffusion'?1.25:1)*(objective==='efficient'?.72:objective==='preference'?1.15:1));
  s.money-=cost;s.training={name,type,size,dataset,architecture,objective,dataprep,cost,need,quality:quality[dataset]+(dataprep==='dedup'?3:dataprep==='balanced'?4:dataprep==='synthetic'?5:0),duration,start:Date.now(),end:Date.now()+duration,lr:0.001,optimizer:'Adam',steps:0,loss:1.25,valLoss:1.32,accuracy:8,history:[1.25],overfit:0,lastStep:Date.now()};addNews('🧠','Началось обучение модели '+name+'. Подбери параметры прямо в Training Lab.');save();render();toast('Обучение запущено');
+ emit('train_start');
 }
 function finishTraining(){
  if(!s.training)return;
@@ -29,9 +30,9 @@ function finishTraining(){
  let typeCost={chat:.42,image:.58,voice:.5,agent:.72,code:.6};
  s.models.push({id:s.modelSeq++,name:t.name,type:t.type,size:t.size,architecture:t.architecture||'transformer',objective:t.objective||'pretrain',version:1,benchmarks:0,quality:score,users:0,price:Math.round((1.1+score/65)*types[t.type].base*100),compute:t.need,live:false,typeCost:typeCost[t.type]});
  s.training=null;s.rep=Math.min(100,s.rep+2);s.research+=8;s.xp+=1100;
- addNews('🎓','Модель '+t.name+' обучена. Качество: '+score+'/100.');checkLevel();save();render();toast('Модель готова! Проверь результаты и выпусти её.');
+ emit('trained',{quality:score});addNews('🎓','Модель '+t.name+' обучена. Качество: '+score+'/100.');checkLevel();save();render();toast('Модель готова! Проверь результаты и выпусти её.');
 }
 function release(id){
  let m=s.models.find(x=>x.id===Number(id));if(!m||m.live)return;
- m.live=true;m.users=120+Math.round(m.quality*3.2);s.rep=Math.min(100,s.rep+4);s.research+=5;s.xp+=900;checkLevel();addNews('🚀','Модель '+m.name+' опубликована и вышла на рынок.');save();render();toast('Релиз состоялся! Первые пользователи уже здесь.');
+ m.live=true;emit('released');m.users=120+Math.round(m.quality*3.2);s.rep=Math.min(100,s.rep+4);s.research+=5;s.xp+=900;checkLevel();addNews('🚀','Модель '+m.name+' опубликована и вышла на рынок.');save();render();toast('Релиз состоялся! Первые пользователи уже здесь.');
 }

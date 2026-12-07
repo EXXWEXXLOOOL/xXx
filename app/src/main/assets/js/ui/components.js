@@ -11,10 +11,13 @@ function head(title,sub){return '<div class="section-head"><div><div class="eyeb
 function progress(p){return '<div class="progress"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'}
 function card(title,body){return '<section class="panel"><h3>'+title+'</h3>'+body+'</section>'}
 function render(){
- let html=s.tab==='home'?home():s.tab==='studio'?studio():s.tab==='compute'?compute():s.tab==='team'?team():s.tab==='market'?market():research();
+ let html=s.tab==='home'?home():s.tab==='studio'?studio():s.tab==='compute'?compute():s.tab==='team'?team():s.tab==='market'?market():s.tab==='research'?research():s.tab==='profile'?profile():s.tab==='settings'?settingsScreen():home();
+ html=tutorialCard()+html;
  $('page').innerHTML=iconize(html);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
  $('nav').innerHTML=iconize($('nav').innerHTML);
- updateTopBar();
+ document.querySelectorAll('.top .icon-btn').forEach(b=>{if(!b.querySelector('svg'))b.innerHTML=iconize(b.innerHTML)});
+ document.querySelectorAll('.top button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
+ updateTopBar();updateTutorialUI();
 }
-function tab(t){s.tab=t;save();render();window.scrollTo(0,0)}
+function tab(t){s.tab=t;checkTutorial();save();render();window.scrollTo(0,0)}

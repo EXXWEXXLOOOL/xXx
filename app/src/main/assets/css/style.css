@@ -62,3 +62,29 @@ input[type=text],select{width:100%;background:#0d1729;color:var(--text);border:1
 .tt-node.locked{opacity:.55}.tt-need{color:var(--muted);font-size:11px}
 .tt-node .btn{width:100%;margin-top:auto}
 .tt-final .tt-node{margin-bottom:6px}
+/* Шапка: профиль и настройки */
+.top-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:12px;background:#121c30d9;border:1px solid #293a57;display:grid;place-items:center;color:var(--muted);padding:0}
+.icon-btn.active{color:var(--cyan);border-color:var(--cyan)}
+/* Обучение */
+.tut{border:1px solid var(--cyan);background:linear-gradient(135deg,#123552,#1b2942)}.tut h3{margin:8px 0 4px}.tut p{margin:0 0 8px;color:var(--text);font-size:13px;line-height:1.45}
+.tut-skip{background:none;color:var(--muted);font-size:11px;text-decoration:underline}
+.nav button.tut-target{color:var(--gold);animation:tutpulse 1.2s ease-in-out infinite}
+@keyframes tutpulse{50%{transform:translateY(-3px);filter:drop-shadow(0 0 8px #ffcc78)}}
+/* Профиль */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat small{color:var(--muted);font-size:11px}.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+.ach{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.8}.ach:last-child{border-bottom:0}
+.ach.done{opacity:1}.ach.done .modelicon{color:var(--gold);border-color:#ffcc7866}.ach .model-info{flex:1;min-width:0}.ach .progress{margin:5px 0}
+/* Настройки */
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.setting small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.switch{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:20px;background:#2b3b58;position:relative;flex:none;transition:background .2s;margin:0}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.switch:checked{background:var(--cyan)}.switch:checked:after{left:23px}
+.setting input[type=range]{width:45%;accent-color:var(--cyan)}
+.savecode{width:100%;min-height:70px;margin-top:10px;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:11px monospace;resize:vertical}
+.btn.danger{background:linear-gradient(135deg,#ff7f91,#d9536a);color:#fff}
+.rank{white-space:nowrap}.icon-btn .ui-icon{width:18px;height:18px}
+@media(max-width:430px){.brand small{display:none}.rank{font-size:10px;padding:6px 8px}.top{gap:8px}}

@@ -25,12 +25,28 @@ function iconize(markup){
  snow:'<path d="M12 2v20M4 6l16 12M20 6 4 18M8 3l4 3 4-3M8 21l4-3 4 3"/>',
  wrench:'<path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-3-3z"/>',
  spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4m10-4h3a3 3 0 0 1-3 4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17m10-10 2.1-2.1"/>',
+ volume:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8v8M21 8v8M11 18h2"/>',
+ save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
+ map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
+ alert:'<path d="M12 3 2 21h20z"/><path d="M12 10v5m0 3h.01"/>',
+ grad:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
  people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>'
  };
  const re=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*\uFE0F?/gu;
  return markup.replace(re,em=>{
   let n='spark';em=em.replace(/\uFE0F/g,'');
-  if(/[🏢🏬🏭]/u.test(em))n='building';
+  if(/[🏆]/u.test(em))n='trophy';
+  else if(/[⚙]/u.test(em))n='gear';
+  else if(/[🔊🔈]/u.test(em))n='volume';
+  else if(/[📳📱]/u.test(em))n='phone';
+  else if(/[💾]/u.test(em))n='save';
+  else if(/[🗺]/u.test(em))n='map';
+  else if(/[⚠]/u.test(em))n='alert';
+  else if(/[🎓]/u.test(em))n='grad';
+  else if(/[🏢🏬🏭]/u.test(em))n='building';
   else if(/[🧠]/u.test(em))n='brain';
   else if(/[⚡🔌]/u.test(em))n='zap';
   else if(/[👥🧑]/u.test(em))n='users';
