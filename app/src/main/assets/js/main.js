@@ -14,7 +14,7 @@ function tick(){
  if(incomeRate()<-20&&s.money<0){s.money=0;s.rep=Math.max(0,s.rep-.04)}
  if(s.money<0)s.money=0;
  if(now-(s._save||0)>5000){s._save=now;save()}
- updateTopBar();
+ updateTopBar();updateTrainingMiniBar();
  let pct=$('trainpct');if(pct)pct.textContent=trainingPercent()+'%';
  if(s.training&&s.tab==='studio'){let bar=document.querySelector('#page .progress i');if(bar)bar.style.width=trainingPercent()+'%';let el=$('trainloss');if(el)el.textContent=s.training.loss.toFixed(4);el=$('trainval');if(el)el.textContent=s.training.valLoss.toFixed(4);el=$('trainacc');if(el)el.textContent=s.training.accuracy.toFixed(1)+'%';el=$('trainsteps');if(el)el.textContent=s.training.steps.toLocaleString('ru-RU');el=$('losscurve');if(el)el.innerHTML=lossBars(s.training.history);el=$('trainhint');if(el)el.textContent=trainingHint(s.training)}
 }
