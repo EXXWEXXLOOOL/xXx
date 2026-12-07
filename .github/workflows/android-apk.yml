@@ -40,7 +40,8 @@ jobs:
 
       - name: Verify Android resources
         run: |
-          test -f app/src/main/res/drawable/ic_launcher.xml
+          test -f app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -f app/src/main/res/mipmap-anydpi/ic_launcher.xml
           test -f app/src/main/icon/ic_launcher_photo.jpg.base64
           base64 -d app/src/main/icon/ic_launcher_photo.jpg.base64 > /tmp/launcher.jpg
           file /tmp/launcher.jpg | grep -q 'JPEG image data'
