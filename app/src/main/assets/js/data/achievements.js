@@ -24,5 +24,8 @@ const achievements=[
  {id:'level5',icon:'⭐',name:'Растущая компания',desc:'Достигни 5 уровня',goal:s=>[s.level,5],reward:5000},
  {id:'level10',icon:'⭐',name:'Корпорация',desc:'Достигни 10 уровня',goal:s=>[s.level,10],reward:25000},
  {id:'leader',icon:'🏆',name:'Лидер рынка',desc:'Обгони всех конкурентов по пользователям',goal:s=>[totalUsers()>Math.max(...(s.rivals||[]).map(r=>r.users),0)?1:0,1],reward:30000},
- {id:'marathon',icon:'🌙',name:'Марафон',desc:'Проведи в игре 1 час',goal:s=>[Math.floor(s.stats.playTime/60),60],reward:5000}
+ {id:'marathon',icon:'🌙',name:'Марафон',desc:'Проведи в игре 1 час',goal:s=>[Math.floor(s.stats.playTime/60),60],reward:5000},
+ {id:'prestige1',icon:'✦',name:'Новая эпоха',desc:'Получи первый престиж',goal:s=>[s.prestige.count,1],reward:5000,rp:10},
+ {id:'prestige3',icon:'✦',name:'Серийный основатель',desc:'Получи 3 престижа',goal:s=>[s.prestige.count,3],reward:20000,rp:25},
+ {id:'prestige5',icon:'✦',name:'Наследие AGI',desc:'Получи 5 престижей',goal:s=>[s.prestige.count,5],reward:75000,rp:50}
 ];
