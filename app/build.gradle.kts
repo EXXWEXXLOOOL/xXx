@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
 }
@@ -33,7 +35,7 @@ val generateLauncherIcon by tasks.registering {
     doLast {
         val target = generatedIconResDir.get().file("drawable/ic_launcher_photo.jpg").asFile
         target.parentFile.mkdirs()
-        target.writeBytes(java.util.Base64.getDecoder().decode(sourceFile.asFile.readText().trim()))
+        target.writeBytes(Base64.getDecoder().decode(sourceFile.asFile.readText().trim()))
     }
 }
 
