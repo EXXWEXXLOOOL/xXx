@@ -34,8 +34,10 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Validate game JavaScript
+      - name: Validate game assets
         run: |
+          test -f app/src/main/assets/css/style.css
+          grep -oE 'src="js/[^\"]+\.js"' app/src/main/assets/index.html | sed 's/src="//;s/"//' | while read asset; do test -f "app/src/main/assets/$asset"; done
           find app/src/main/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Build debug APK
