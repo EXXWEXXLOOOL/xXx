@@ -3,6 +3,10 @@
 function action(a,id){
  if(a==='prestige'){performPrestige();return}
  if(a==='frontier'){investFrontier(id);return}
+ if(a==='worldChoice'){resolveWorldEvent(Number(id));return}
+ if(a==='tournament'){runWorldTournament();return}
+ if(a==='experiment'){runSecretExperiment();return}
+ if(a==='policy'){setBoardPolicy(id);return}
  if(a==='prestigeUpgrade'){buyPrestigeUpgrade(id);return}
  if(a==='tutgo'){tab(id);return}
  if(a==='tutskip'){skipTutorial();return}
