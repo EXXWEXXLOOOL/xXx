@@ -29,12 +29,12 @@ function finishTraining(){
  if(!s.training)return;
  let t=s.training,bonus=qualityBonus()+techTypeBonus(t.type,t.architecture)+(s.lab.eval?1:0),optBonus={SGD:0,Momentum:2,RMSProp:3,Adam:5}[t.optimizer||'SGD'],lrPenalty=t.lr===0.01?Math.max(0,7-(t.steps||0)/120):t.lr===0.0001?2:0,overfitPenalty=Math.min(14,(t.overfit||0)*.22),score=Math.max(25,Math.min(99,Math.round((t.quality||55)+bonus+(t.size==='medium'?5:t.size==='large'?9:0)+(t.architecture==='moe'?4:t.architecture==='multimodal'?5:t.architecture==='retrieval'?4:0)+(t.objective==='instruction'?3:t.objective==='preference'?5:t.objective==='efficient'?2:0)+optBonus+Math.min(8,(t.accuracy||0)/13)-lrPenalty-overfitPenalty)));
  let typeCost={chat:.42,image:.58,voice:.5,agent:.72,code:.6};
- s.models.push({id:s.modelSeq++,name:t.name,type:t.type,size:t.size,architecture:t.architecture||'transformer',objective:t.objective||'pretrain',version:1,benchmarks:0,quality:score,users:0,price:Math.round((1.1+score/65)*types[t.type].base*100),compute:t.need,live:false,typeCost:typeCost[t.type]});
+ s.models.push({id:s.modelSeq++,name:t.name,type:t.type,size:t.size,architecture:t.architecture||'transformer',objective:t.objective||'pretrain',version:1,benchmarks:0,quality:score,overfit:Math.round(t.overfit||0),users:0,price:Math.round((1.1+score/65)*types[t.type].base*100),compute:t.need,live:false,typeCost:typeCost[t.type]});
  s.training=null;s.rep=Math.min(100,s.rep+2);s.research+=8;s.xp+=1100;
  emit('trained',{quality:score});addNews('🎓','Модель '+t.name+' обучена. Качество: '+score+'/100.');checkLevel();save();render();toast('Модель готова! Проверь результаты и выпусти её.');
 }
 function release(id){
- let m=s.models.find(x=>x.id===Number(id));if(!m||m.live||m.archived)return;
+ let m=s.models.find(x=>x.id===Number(id));if(!m||m.live||m.archived||m.openSource)return;
  m.live=true;m.openSource=false;m.pricing=m.pricing||'standard';m.price=priceForStrategy(m,m.pricing);emit('released');m.users=120+Math.round(m.quality*3.2);s.rep=Math.min(100,s.rep+4);s.research+=5;s.xp+=900;checkLevel();addNews('🚀','Модель '+m.name+' опубликована и вышла на рынок.');save();render();toast('Релиз состоялся! Первые пользователи уже здесь.');
 }
 function priceForStrategy(m,strategy){let base=Math.round((1.1+(m.quality||50)/65)*types[m.type].base*100);return Math.round(base*({dump:.62,standard:1,premium:1.55}[strategy]||1))}
