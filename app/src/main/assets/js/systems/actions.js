@@ -1,6 +1,8 @@
 'use strict';
 // Обработка кнопок data-action
 function action(a,id){
+ if(a==='prestige'){performPrestige();return}
+ if(a==='prestigeUpgrade'){buyPrestigeUpgrade(id);return}
  if(a==='tutgo'){tab(id);return}
  if(a==='tutskip'){skipTutorial();return}
  if(a==='tutrestart'){restartTutorial();return}
