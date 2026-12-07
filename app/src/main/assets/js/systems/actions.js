@@ -71,7 +71,7 @@ function action(a,id,arg){
  }
 }
 
-function bActionCount(id,arg){let u=infraUpgrades.find(x=>x.id===id);if(!u)return 0;let count=arg==='max'?Math.min(100,Math.floor(s.money/u.price)):5;for(let i=0;i<count&&s.money>=u.price;i++)action('upgrade',id);return count}
+function bActionCount(id,arg){let u=infraUpgrades.find(x=>x.id===id);if(!u)return 0;let count=arg==='max'?Math.min(100,Math.floor(s.money/u.price)):5;if(id==='cooling')count=s.cooling?0:1;for(let i=0;i<count&&s.money>=u.price;i++)action('upgrade',id);return count}
 function buildRegionalSite(id){let r=regions.find(x=>x.id===id);if(!r||!s.regions[id]||!r.siteCap){toast('Сначала открой регион');return}if((s.infra.sites||[]).includes(id)){toast('В этом регионе дата-центр уже построен');return}if(s.money<r.siteCost){toast('Нужно '+fmt(r.siteCost));return}s.money-=r.siteCost;s.infra.sites.push(id);s.capacity+=r.siteCap;s.servers++;s.xp+=900;emit('upgrade');checkLevel();addNews('🏢','Построен региональный дата-центр: '+r.name+'. Мощность +'+r.siteCap+' CU.');save();render();toast('Региональный дата-центр построен');}
 
 function openRegion(id){
