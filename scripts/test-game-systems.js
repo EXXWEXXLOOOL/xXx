@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ctx={console,Date,Math,JSON,Number,String,Object,Array,Map,Set,structuredClone,localStorage:{getItem:()=>null,setItem:()=>{}},toast:()=>{},fmt:v=>String(v),addNews:()=>{},emit:()=>{},checkLevel:()=>{},qualityBonus:()=>0,techTypeBonus:()=>0,hasTech:()=>false,staffCount:()=>0,payroll:()=>0,regionBonus:()=>0,types:{chat:{base:1}},techTree:[],regions:[],marketSectors:[],settings:{}};
+vm.createContext(ctx);
+for(const p of ['app/src/main/assets/js/data/techtree.js','app/src/main/assets/js/data/regions.js','app/src/main/assets/js/data/config.js','app/src/main/assets/js/core/state.js','app/src/main/assets/js/core/economy.js','app/src/main/assets/js/systems/training.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+ctx.s=ctx.newGame();
+assert(Number.isFinite(ctx.incomeRate()),'incomeRate must be finite');
+ctx.s.models=[{id:1,name:'Legacy',type:'chat',live:true,users:120,price:100,compute:70}];
+assert(Number.isFinite(ctx.incomeRate()),'incomeRate with live model must be finite');
+const migrated=ctx.migrate({models:[{name:'Old',type:'chat',live:true,users:10,quality:55}],staff:[],news:[],contracts:[]},Object.assign(structuredClone(ctx.defaultState),{models:[{name:'Old',type:'chat',live:true,users:10,quality:55}],staff:[],news:[],contracts:[]}));
+assert(migrated.models[0].pricing==='standard','legacy pricing defaults to standard');
+assert(Number.isFinite(migrated.models[0].compute),'legacy compute migrated');
+ctx.s.training={start:Date.now()-10000,end:Date.now()+10000,duration:20000,lastStep:Date.now()-1000,optimizer:'Adam',lr:.001,size:'small',dataset:'basic',steps:0,loss:1,valLoss:1,history:[],overfit:0};
+ctx.advanceTraining(Date.now());
+assert(ctx.s.training.steps>0 && Number.isFinite(ctx.s.training.loss),'advanceTraining progresses with finite loss');
+console.log('Economy, migration and training smoke tests passed.');
