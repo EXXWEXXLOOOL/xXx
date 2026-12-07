@@ -22,3 +22,5 @@ input[type=text],select,.field select{width:100%;background:#0d1625;color:var(--
 .loss-chart{height:64px;background:#0d1625;border:1px solid var(--line);border-radius:10px;padding:7px;overflow:hidden}.loss-bars{height:100%;display:flex;align-items:end;gap:3px}.loss-bars i{flex:1;min-width:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--accent2),var(--accent));opacity:.9}.field select{margin-top:5px}
 @media(min-width:600px){#page{padding-top:8px}.panel{padding:17px}.hero{padding:21px}.nav{max-width:780px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}.metrics{padding-bottom:16px}}
 @media(max-width:390px){.brand small{display:none}.rank{font-size:9px;padding:6px 7px}.top{padding-left:12px;padding-right:12px}.metrics{padding-left:10px;padding-right:10px;gap:6px}.metric{padding:8px}.metric strong{font-size:13px}.nav button{font-size:8px}}
+
+.nav button{position:relative}.nav-badge{position:absolute;top:0;right:calc(50% - 19px);font-style:normal;font-size:10px;font-weight:900;color:#101729;background:#f2c879;border-radius:8px;min-width:14px;height:14px;line-height:14px;text-align:center;padding:0 3px}
