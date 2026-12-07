@@ -14,10 +14,10 @@ function market(){
 
 function regionList(){
  let hasLive=s.models.some(m=>m.live);
- let bonus='<div class="row"><span>Бонус регионов</span><b class="green">рост +'+Math.round(regionBonus('growth')*100)+'% · доход +'+Math.round(regionBonus('revenue')*100)+'%</b></div>';
+ let bonus='<div class="row"><span>Бонус регионов</span><b class="green">рост +'+Math.round(regionBonus('growth')*100)+'% · доход +'+Math.round(regionBonus('revenue')*100)+'%</b></div><div class="row"><span>Региональные налоги</span><b class="gold">−'+Math.round(regionBonus('tax')*100)+'% дохода</b></div><div class="row"><span>Содержание филиалов</span><b class="gold">'+fmt(Object.keys(s.regions||{}).filter(k=>k!=="home"&&s.regions[k]).length*.18)+'/сек</b></div>';
  return bonus+regions.map(r=>{let open=!!s.regions[r.id],techOk=!r.req||hasTech(r.req),repOk=s.rep>=r.rep;
   let why=open?'':!techOk?'Нужна '+techById(r.req).name:!repOk?'Репутация '+r.rep+'+':!hasLive?'Нужна модель':s.money<r.cost?fmt(r.cost):'';
-  let effect=r.id==='home'?'Базовый рынок':'Рост +'+Math.round(r.growth*100)+'% · доход +'+Math.round(r.revenue*100)+'% · лимит +'+Math.round(r.userCap*100)+'%';
+  let site=(s.infra.sites||[]).includes(r.id),effect=r.id==='home'?'Базовый рынок':'Рост +'+Math.round(r.growth*100)+'% · доход +'+Math.round(r.revenue*100)+'% · лимит +'+Math.round(r.userCap*100)+'% · налог '+Math.round(r.tax*100)+'%';
   return '<div class="row"><div class="model"><div class="modelicon">'+r.icon+'</div><div class="model-info"><b>'+r.name+'</b><small>'+r.desc+'</small><small class="cyan">'+effect+'</small>'+(open||r.id==='home'?'':'<small class="gold">'+fmt(r.cost)+' · репутация '+r.rep+'+</small>')+'</div></div>'+
    '<button class="btn small '+(open?'good':'')+'" data-action="region" data-id="'+r.id+'" '+(open||!techOk||!repOk||!hasLive||s.money<r.cost?'disabled':'')+'>'+(open?'Открыт':why||'Открыть')+'</button></div>'}).join('');
 }
