@@ -21,7 +21,7 @@ function startTraining(){
  let cost=Math.round((costs[size]+dataCost[dataset]+prepCost+archCost+objectiveCost)*(hasTech('quant')?.96:1)*(s.lab.distill?.96:1));
  if(s.money<cost){toast('Не хватает денег на обучение: нужно '+fmt(cost));return}
  if(s.capacity-s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0)<need){toast('Не хватает свободных вычислительных мощностей. Улучши серверы.');tab('compute');return}
- let duration=Math.round(times[size]*(architecture==='moe'?1.18:architecture==='diffusion'?1.25:1)*(objective==='efficient'?.72:objective==='preference'?1.15:1));
+ let duration=Math.max(12000,Math.round(times[size]*(architecture==='moe'?1.18:architecture==='diffusion'?1.25:1)*(objective==='efficient'?.72:objective==='preference'?1.15:1)*(1-(s.prestige?.upgrades?.training||0)*.05)));
  s.money-=cost;s.training={name,type,size,dataset,architecture,objective,dataprep,cost,need,quality:quality[dataset]+Math.round((s.dataQuality-58)*.12)+(s.datasets.clean||0)*.7+(s.datasets.domain||0)*1.2+(s.datasets.synthetic||0)*.8+(dataprep==='dedup'?3:dataprep==='balanced'?4:dataprep==='synthetic'?5:0),duration,start:Date.now(),end:Date.now()+duration,lr:0.001,optimizer:'Adam',steps:0,loss:1.25,valLoss:1.32,accuracy:8,history:[1.25],overfit:0,lastStep:Date.now()};addNews('🧠','Началось обучение модели '+name+'. Подбери параметры прямо в Training Lab.');save();render();toast('Обучение запущено');
  emit('train_start');
 }
