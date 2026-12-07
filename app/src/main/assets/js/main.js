@@ -6,7 +6,7 @@ function tick(){
  let demand=s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0),factor=demand>s.capacity?Math.max(.35,s.capacity/demand):1;
  s.models.forEach(m=>{if(m.live){let sector=marketSectors.find(x=>x.type===m.type&&s.marketSectors[x.id]),growth=(1+regionBonus('growth'))*(1+(staffCount('sales')*.0015)+(s.marketing*.0001)+(sector?sector.boost-1:0));m.users=Math.min(userCap(),m.users+(0.22+staffCount('sales')*.12)*growth*factor*dt);}});
  (s.rivals||[]).forEach(r=>{r.users=Math.min(9000000,r.users+r.growth*dt*(1+Math.max(0,s.level-1)*.025));if(Math.random()<.0007)r.quality=Math.min(96,r.quality+1)});
- let income=incomeRate();s.money+=income*dt;trackStats(dt,income);
+ let income=incomeRate();s.money+=income*dt;trackStats(dt,income);updateWorldEvents(now);
  if(Math.floor(now/1000)%3===0){checkAchievements();checkTutorial()}
  s.research+=researchRate()*dt;
  if(hasTech('autoeval'))s.rep=Math.min(100,s.rep+.004*dt);
