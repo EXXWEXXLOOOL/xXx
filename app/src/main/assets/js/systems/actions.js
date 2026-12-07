@@ -10,6 +10,7 @@ function action(a,id){
  if(a==='import'){importSave();return}
  if(a==='reset'){resetProgress();return}
  if(a==='region'){openRegion(id);return}
+ if(a==='site'){buildRegionalSite(id);return}
  if(a==='train'){startTraining();return}
  if(a==='release'){release(id);return}
  if(a==='lab'){buyLab(id);return}
@@ -22,7 +23,7 @@ function action(a,id){
  }
  if(a==='upgrade'){
   let u=infraUpgrades.find(x=>x.id===id);if(!u||s.money<u.price)return;
-  s.money-=u.price;if(id==='cooling'){s.cooling=true}else if(id==='storage'){s.infra.storage++}else if(id==='power'){s.infra.power++;s.cooling=true}else if(id==='memory'||id==='network'){s.capacity+=u.cap;s.infra[id]++;s.servers++}else{s.capacity+=u.cap;s.servers++}
+  s.money-=u.price;if(id==='cooling'){s.cooling=true}else if(id==='storage'){s.infra.storage++}else if(id==='power'){s.infra.power++;s.cooling=true}else if(id==='renewable'||id==='security'){s.infra[id]++}else if(id==='cloud'){s.infra.cloud++;s.capacity+=u.cap}else if(id==='memory'||id==='network'){s.capacity+=u.cap;s.infra[id]++;s.servers++}else{s.capacity+=u.cap;s.servers++}
   emit('upgrade');addNews('⚡','Инфраструктура улучшена: '+id+'.');save();render();toast('Инфраструктура улучшена');return
  }
  if(a==='tech'){
@@ -53,6 +54,8 @@ function action(a,id){
   s.contracts.push(id);s.completed++;s.money+=c.reward;emit('contract',{reward:c.reward});s.rep=Math.min(100,s.rep+3);s.xp+=1300;s.research+=3;checkLevel();addNews('🤝','Контракт выполнен: '+c.name+'. Получено '+fmt(c.reward)+'.');save();render();toast('Контракт выполнен! +'+fmt(c.reward));return
  }
 }
+
+function buildRegionalSite(id){let r=regions.find(x=>x.id===id);if(!r||!s.regions[id]||!r.siteCap){toast('Сначала открой регион');return}if((s.infra.sites||[]).includes(id)){toast('В этом регионе дата-центр уже построен');return}if(s.money<r.siteCost){toast('Нужно '+fmt(r.siteCost));return}s.money-=r.siteCost;s.infra.sites.push(id);s.capacity+=r.siteCap;s.servers++;s.xp+=900;emit('upgrade');checkLevel();addNews('🏢','Построен региональный дата-центр: '+r.name+'. Мощность +'+r.siteCap+' CU.');save();render();toast('Региональный дата-центр построен');}
 
 function openRegion(id){
  let r=regions.find(x=>x.id===id);if(!r||s.regions[id])return;
