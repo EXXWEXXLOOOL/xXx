@@ -18,11 +18,15 @@ function techBranchCard(b){
  return '<section class="panel tt-branch" style="--branch:'+b.color+'"><div class="row"><h3>'+b.icon+' '+b.name+'</h3><b class="muted">'+done+' / '+items.length+'</b></div>'+progress(done/items.length*100)+body+'</section>';
 }
 
+function frontierPanel(){
+ let cards=frontierProjects.map(p=>{let st=frontierStatus(p),locked=!st.unlocked&&st.level<3,done=st.level>=3;let req='Уровень '+p.level[st.level]+' · престиж '+p.prestige[st.level]+(p.quality[st.level]?' · качество модели '+p.quality[st.level]+'+':'');return '<div class="tt-node '+(done?'done':locked?'locked':'available')+'"><div class="tt-head"><div class="modelicon">✦</div><div class="model-info"><b>'+p.name+' · '+st.level+'/3</b><small>'+p.desc+'</small></div></div><small class="cyan">'+p.effect+'</small><small class="tt-need">'+(done?'Все этапы завершены':req)+'</small>'+(done?'<button class="btn small good" disabled>Завершён</button>':'<button class="btn small" data-action="frontier" data-id="'+p.id+'" '+(locked||s.money<st.money||s.research<st.rp?'disabled':'')+'>Этап '+(st.level+1)+' · '+fmt(st.money)+' + '+st.rp+' RP</button>')+'</div>'}).join('');
+ return '<section class="panel tt-branch"><div class="row"><h3>Программа Frontier</h3><b class="muted">'+frontierProjects.reduce((a,p)=>a+(s.frontier[p.id]||0),0)+' / 15</b></div><p class="tiny">Построй научную и коммерческую экосистему следующего поколения. Проекты сохраняются при получении престижа.</p><div class="tt-row">'+cards+'</div></section>';
+}
 function research(){
  let total=techTree.length,done=techTree.filter(t=>hasTech(t.id)).length,agi=techById('agi');
  let checklist=agi.req.map(r=>'<div class="row"><span>'+techById(r).name+'</span><b class="'+(hasTech(r)?'green':'muted')+'">'+(hasTech(r)?'✓':'—')+'</b></div>').join('');
  return head('Research Lab','Открывай технологии по веткам: каждая следующая требует предыдущую')+
  '<div class="hero"><span class="tag">R&D DEPARTMENT</span><h2>Дерево технологий</h2><p>Пять веток развития. Чтобы открыть технологию, сначала изучи те, от которых она зависит. Все технологии 3-го уровня ведут к AGI.</p><div class="big">'+s.research.toFixed(1)+' RP</div><div class="tiny">Скорость '+researchRate().toFixed(2)+' RP/сек · изучено '+done+' из '+total+'</div>'+progress(done/total*100)+'</div>'+
- techBranches.map(techBranchCard).join('')+
+ techBranches.map(techBranchCard).join('')+frontierPanel()+
  '<section class="panel tt-branch tt-final" style="--branch:var(--gold)"><h3>🏆 Финал</h3>'+techNode(agi)+'<div class="tiny" style="margin:10px 0 4px">Для AGI нужны:</div>'+checklist+'</section>';
 }
