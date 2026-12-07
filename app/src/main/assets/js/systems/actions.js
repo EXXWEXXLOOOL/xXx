@@ -2,6 +2,8 @@
 // Обработка кнопок data-action
 function action(a,id){
  if(a==='prestige'){performPrestige();return}
+ if(a==='studioView'){studioView=id;render();return}
+ if(a==='studioFilter'){studioFilter=id;render();return}
  if(a==='frontier'){investFrontier(id);return}
  if(a==='worldChoice'){resolveWorldEvent(Number(id));return}
  if(a==='tournament'){runWorldTournament();return}
