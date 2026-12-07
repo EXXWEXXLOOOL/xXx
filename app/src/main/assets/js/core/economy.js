@@ -5,8 +5,8 @@ function payroll(){return s.staff.reduce((a,x)=>a+x.salary,0)}
 function researchRate(){return .018+(hasTech('selfplay')?.05:0)+staffCount('researcher')*.055+staffCount('data')*.025+(s.lab&&s.lab.eval?.025:0)}
 function qualityBonus(){return staffCount('researcher')*2+staffCount('data')*1.5+techQualityBonus()+(s.lab.augmentation?3:0)+(s.lab.regularization?3:0)+(s.lab.alignment?4:0)+(s.lab.distill?2:0)+(s.datasets.clean||0)*.7+(s.datasets.domain||0)*1.2}
 function operatingEfficiency(){return Math.min(.42,staffCount('ops')*.08+(s.cooling ? 0.22 : 0))}
-function requestCostFactor(){return (hasTech('quant')?.8:1)*(hasTech('compiler')?.9:1)*(s.lab.cache?.82:1)*(1-operatingEfficiency())}
-function modelDemand(m){return Math.max(0,Math.ceil(m.users/4*(m.type==='agent'?1.5:m.type==='image'?1.35:1)))}
+function requestCostFactor(){return (hasTech('quant')?.8:1)*(hasTech('compiler')?.9:1)*(s.lab.cache?.82:1)*(s.lab.distill?.92:1)*(1-operatingEfficiency())}
+function modelDemand(m){let sizeFactor=Math.max(.7,Math.min(2.4,(m.compute||70)/70));return Math.max(0,Math.ceil(m.users/4*(m.type==='agent'?1.5:m.type==='image'?1.35:1)*sizeFactor))}
 function incomeRate(){
  let revenue=0,cost=payroll()+s.servers*0.24*(hasTech('compiler')?.9:1)*(s.cooling ? 0.78 : 1)*(1-(s.infra.power||0)*.035);
  s.models.forEach(m=>{if(m.live){revenue+=m.users*m.price/10000;cost+=m.users*m.typeCost/10000*requestCostFactor()}});
