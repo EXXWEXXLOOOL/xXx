@@ -17,7 +17,9 @@
  <div class="metric"><small>Пользователи</small><strong id="users">0</strong><em id="usergrowth">клиенты моделей</em></div>
  <div class="metric"><small>Репутация</small><strong id="rep">12 / 100</strong><em id="valuation">Оценка $12K</em></div>
 </div>
+<div class="sticky-strip" aria-label="Ресурсы компании"><span>Деньги <b id="strip-money">$12K</b></span><span>Доход <b id="strip-rate">+$0/с</b></span><span>Свободно <b id="strip-cu">140 CU</b></span><span>Наука <b id="strip-rp">0 RP</b></span></div>
 <main id="page" aria-live="polite"></main>
+<div id="training-mini" class="training-mini" hidden></div>
 <nav class="nav" id="nav">
  <button data-tab="home" class="active"><span>⌂</span>Главная</button>
  <button data-tab="studio"><span>◈</span>Студия</button>
@@ -26,7 +28,7 @@
  <button data-tab="market"><span>◎</span>Рынок</button>
  <button data-tab="research"><span>✧</span>Наука</button>
 </nav>
-<div id="toast" style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#243651;border:1px solid #526987;color:white;padding:10px 14px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%;text-align:center"></div>
+<div id="toast" style="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:#243651;border:1px solid #526987;color:white;padding:10px 14px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%;text-align:center"></div>
 <script src="js/core/utils.js"></script>
 <script src="js/core/settings.js"></script>
 <script src="js/data/techtree.js"></script>
