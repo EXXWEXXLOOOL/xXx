@@ -40,6 +40,12 @@ jobs:
           grep -oE 'src="js/[^\"]+\.js"' app/src/main/assets/index.html | sed 's/src="//;s/"//' | while read asset; do test -f "app/src/main/assets/$asset"; done
           find app/src/main/assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Verify expansion and infrastructure systems
+        run: |
+          grep -q 'function buildRegionalSite' app/src/main/assets/js/systems/actions.js
+          grep -q 'function siteCapacity' app/src/main/assets/js/core/economy.js
+          grep -q 'Regional data centers' app/src/main/assets/js/ui/screens/compute.js || grep -q 'Региональные дата-центры' app/src/main/assets/js/ui/screens/compute.js
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
