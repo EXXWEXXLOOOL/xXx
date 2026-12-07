@@ -30,7 +30,10 @@ const infraUpgrades=[
  {id:'memory',name:'HBM memory pool',desc:'+180 CU и больше памяти для крупных моделей',price:9200,cap:180,icon:'▤'},
  {id:'network',name:'InfiniBand fabric',desc:'+90 CU и быстрая связь между узлами',price:11800,cap:90,icon:'⌁'},
  {id:'storage',name:'Data lake storage',desc:'Увеличивает хранилище датасетов',price:7600,cap:0,icon:'▥'},
- {id:'power',name:'Smart power grid',desc:'Оптимизация энергопотребления дата-центра',price:14500,cap:0,icon:'ϟ'}
+ {id:'power',name:'Smart power grid',desc:'Оптимизация энергопотребления дата-центра',price:14500,cap:0,icon:'ϟ'},
+ {id:'cloud',name:'Cloud burst capacity',desc:'+160 CU облачного резерва, обслуживание дороже собственного железа',price:11200,cap:160,icon:'☁'},
+ {id:'renewable',name:'Возобновляемая энергия',desc:'Снижает расходы на электричество на 6% за уровень',price:19000,cap:0,icon:'♻'},
+ {id:'security',name:'Security Operations Center',desc:'Защищает инфраструктуру и снижает риски региональных операций',price:16500,cap:0,icon:'◈'}
 ];
 const contractPool=[
  {id:'c1',name:'Чат-помощник для интернет-магазина',type:'chat',min:50,reward:5200,users:0,desc:'Нужна стабильная текстовая модель с качеством от 50.'},
@@ -49,7 +52,7 @@ const marketSectors=[
  {id:'developer',name:'Developer tools',type:'code',cost:18000,min:64,boost:1.45,desc:'Инструменты для разработчиков, ревью и генерация кода.'}
 ];
 const defaultState={
- tab:'home',money:12000,rep:12,users:0,level:1,xp:0,research:0,models:[],staff:[],servers:1,capacity:140,used:0,dataQuality:58,tech:Object.fromEntries(techTree.map(t=>[t.id,false])),marketing:0,contracts:[],completed:0,marketSectors:{},lab:{augmentation:false,regularization:false,synthetic:false,distill:false,alignment:false,moe:false,eval:false,cache:false},datasets:{clean:0,domain:0,synthetic:0},infra:{memory:0,network:0,storage:0,power:0},events:[],rivals:[{name:'NexaMind',users:18500,growth:1.05,quality:76},{name:'AstraCore',users:12800,growth:.82,quality:69},{name:'DeepCircuit',users:8400,growth:.64,quality:63},{name:'Lumen AI',users:5200,growth:.48,quality:58}],news:[],training:null,last:Date.now(),lastNews:Date.now(),modelSeq:1,cooling:false,saveVersion:5,
+ tab:'home',money:12000,rep:12,users:0,level:1,xp:0,research:0,models:[],staff:[],servers:1,capacity:140,used:0,dataQuality:58,tech:Object.fromEntries(techTree.map(t=>[t.id,false])),marketing:0,contracts:[],completed:0,marketSectors:{},lab:{augmentation:false,regularization:false,synthetic:false,distill:false,alignment:false,moe:false,eval:false,cache:false},datasets:{clean:0,domain:0,synthetic:0},infra:{memory:0,network:0,storage:0,power:0,cloud:0,renewable:0,security:0,sites:[]},events:[],rivals:[{name:'NexaMind',users:18500,growth:1.05,quality:76},{name:'AstraCore',users:12800,growth:.82,quality:69},{name:'DeepCircuit',users:8400,growth:.64,quality:63},{name:'Lumen AI',users:5200,growth:.48,quality:58}],news:[],training:null,last:Date.now(),lastNews:Date.now(),modelSeq:1,cooling:false,saveVersion:5,
  stats:{earned:0,trained:0,released:0,bestQuality:0,hired:0,techs:0,marketing:0,upgrades:0,benchmarks:0,finetunes:0,regions:0,peakUsers:0,playTime:0,startedAt:0},
  achievements:[],regions:{home:true},tutorial:{step:0,done:false}
 };
