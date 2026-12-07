@@ -84,9 +84,9 @@ function updateWorldEvents(now){
  if(!s.world.active&&now>=(s.world.nextAt||0)){
   let e=worldEventPool[Math.floor(Math.random()*worldEventPool.length)];
   s.world.active={id:e.id,title:e.title,desc:e.desc,choices:e.choices.map(x=>({label:x[0],effect:x[1]})),expires:now+120000};
-  s.world.nextAt=now+150000+Math.random()*120000;addNews('⚡','Событие: '+e.title+'. Решение ждёт в штабе.');if(s.tab==='home'||s.tab==='market')render();
+  s.world.nextAt=now+150000+Math.random()*120000;addNews('⚡','Событие: '+e.title+'. Решение ждёт в штабе.');render();
  }
- if(s.world.active&&now>s.world.active.expires){s.world.active=null;s.world.trust=Math.max(0,s.world.trust-2);addNews('⚠','Время на решение кризиса истекло. Доверие −2.');save();if(s.tab==='home'||s.tab==='market')render();}
+ if(s.world.active&&now>s.world.active.expires){s.world.active=null;s.world.trust=Math.max(0,s.world.trust-2);addNews('⚠','Время на решение кризиса истекло. Доверие −2.');save();render();}
 }
 function resolveWorldEvent(index){
  let e=s.world.active;if(!e||!e.choices[index])return;let fx=e.choices[index].effect,models=s.models.filter(m=>m.live);
