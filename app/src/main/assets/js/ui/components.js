@@ -6,6 +6,12 @@ function updateTopBar(){
  $('users').textContent=compact(totalUsers());$('usergrowth').textContent=s.models.length+' моделей в каталоге';
  $('rep').textContent=Math.floor(s.rep)+' / 100';$('valuation').textContent='Оценка '+fmt(valuation());
  $('rank').textContent=rankName()+' · LVL '+s.level;
+ let demand=s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0),free=s.capacity-demand;
+ if($('strip-money'))$('strip-money').textContent=fmt(s.money);
+ if($('strip-rate'))$('strip-rate').textContent=(incomeRate()>=0?'+':'')+fmt(incomeRate())+'/с';
+ if($('strip-cu'))$('strip-cu').textContent=Math.floor(free)+' CU';
+ if($('strip-rp'))$('strip-rp').textContent=s.research.toFixed(1)+' RP';
+ if($('strip-cu'))$('strip-cu').className=free<0?'red':free<s.capacity*.2?'gold':'green';
 }
 function head(title,sub){return '<div class="section-head"><div><div class="eyebrow">MY AI EMPIRE</div><h1>'+title+'</h1><p>'+sub+'</p></div></div>'}
 function progress(p){return '<div class="progress"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'}
@@ -19,7 +25,8 @@ function render(){
  $('nav').innerHTML=iconize($('nav').innerHTML);
  document.querySelectorAll('.top .icon-btn').forEach(b=>{if(!b.querySelector('svg'))b.innerHTML=iconize(b.innerHTML)});
  document.querySelectorAll('.top button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
- updateTopBar();updateTutorialUI();updateNavBadges();window.scrollTo(0,previousScroll);
+ updateTopBar();updateTutorialUI();updateNavBadges();updateTrainingMiniBar();window.scrollTo(0,previousScroll);
 }
+function updateTrainingMiniBar(){let el=$('training-mini');if(!el)return;if(!s.training){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML='<button data-tab="studio"><span>🧠 '+escapeHtml(s.training.name)+'</span><b>'+trainingPercent()+'%</b><i class="mini-track"><u style="width:'+trainingPercent()+'%"></u></i><small>Осталось '+Math.max(1,Math.ceil((s.training.end-Date.now())/1000))+'с · открыть Студию</small></button>'}
 function updateNavBadges(){let studio=s.training?'•':(s.models.some(m=>!m.live&&!m.archived)?'!':'');let research=techTree.some(t=>techStatus(t)==='available'&&s.research>=t.price&&s.money>=t.cost)?'!':'';let market=contractPool.some(c=>!s.contracts.includes(c.id)&&(!c.req||hasTech(c.req))&&s.models.some(m=>m.live&&m.type===c.type&&m.quality>=c.min))?'!':'';[['studio',studio],['research',research],['market',market]].forEach(([tab,badge])=>{let b=document.querySelector('#nav [data-tab="'+tab+'"]');if(!b)return;let old=b.querySelector('.nav-badge');if(old)old.remove();if(badge){let x=document.createElement('i');x.className='nav-badge';x.textContent=badge;b.appendChild(x)}})}
 function tab(t){s.tab=t;checkTutorial();save();render();window.scrollTo(0,0)}
