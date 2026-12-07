@@ -28,11 +28,14 @@ public class MainActivity extends ComponentActivity {
     private WebViewAssetLoader assetLoader;
 
     @Override
+    @SuppressWarnings("deprecation")
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        }
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         bars.setAppearanceLightStatusBars(false);
         bars.setAppearanceLightNavigationBars(false);
@@ -74,9 +77,9 @@ public class MainActivity extends ComponentActivity {
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return windowInsets;
         });
-        ViewCompat.requestApplyInsets(webView);
         webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
         setContentView(webView);
+        ViewCompat.requestApplyInsets(webView);
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
