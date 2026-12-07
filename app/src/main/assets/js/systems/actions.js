@@ -24,10 +24,6 @@ function action(a,id){
  if(a==='opensource'){retireModel(id,true);return}
  if(a==='pricing'){setModelPricing(id,document.querySelector('[data-price-model="'+id+'"]')?.value||'standard');return}
  if(a==='playground'){playground(id);return}
- if(a==='retire'){retireModel(id,false);return}
- if(a==='opensource'){retireModel(id,true);return}
- if(a==='pricing'){setModelPricing(id,document.querySelector('[data-price-model="'+id+'"]')?.value||'standard');return}
- if(a==='playground'){playground(id);return}
  if(a==='lab'){buyLab(id);return}
  if(a==='dataset'){buyDataset(id);return}
  if(a==='benchmark'){runBenchmark(id);return}
