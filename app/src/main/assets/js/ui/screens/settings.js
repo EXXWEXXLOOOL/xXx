@@ -18,7 +18,7 @@ function settingsScreen(){
 }
 function exportSave(){
  save();
- let code=btoa(unescape(encodeURIComponent(JSON.stringify(s))));
+ let bundle={format:'my-ai-empire-save',version:2,game:s,settings:settings};let code=btoa(unescape(encodeURIComponent(JSON.stringify(bundle))));
  let el=$('savecode');if(el)el.value=code;
  let done=()=>toast('Код сохранения скопирован');
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done,()=>{if(el)el.select();toast('Выдели код и скопируй вручную')});
@@ -27,9 +27,9 @@ function exportSave(){
 function importSave(){
  let code=($('savecode')||{}).value||'';
  try{
-  let v=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-  if(typeof v!=='object'||!Number.isFinite(v.money))throw 0;
-  localStorage.setItem(SAVE_KEY,JSON.stringify(v));s=load();s.tab='home';save();render();feedback('success');toast('Сохранение загружено');
+  let payload=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));let v=payload&&payload.format==='my-ai-empire-save'?payload.game:payload;
+  if(!v||typeof v!=='object'||!Number.isFinite(v.money)||!Array.isArray(v.models))throw 0;
+  localStorage.setItem(SAVE_KEY,JSON.stringify(v));if(payload&&payload.settings&&typeof payload.settings==='object'){settings=Object.assign({},defaultSettings,payload.settings);saveSettings()}s=load();s.tab='home';save();render();feedback('success');toast('Сохранение загружено');
  }catch(e){feedback('error');toast('Неверный код сохранения')}
 }
 function resetProgress(){
