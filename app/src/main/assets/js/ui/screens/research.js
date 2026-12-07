@@ -27,6 +27,6 @@ function research(){
  let checklist=agi.req.map(r=>'<div class="row"><span>'+techById(r).name+'</span><b class="'+(hasTech(r)?'green':'muted')+'">'+(hasTech(r)?'✓':'—')+'</b></div>').join('');
  return head('Research Lab','Открывай технологии по веткам: каждая следующая требует предыдущую')+
  '<div class="hero"><span class="tag">R&D DEPARTMENT</span><h2>Дерево технологий</h2><p>Пять веток развития. Чтобы открыть технологию, сначала изучи те, от которых она зависит. Все технологии 3-го уровня ведут к AGI.</p><div class="big">'+s.research.toFixed(1)+' RP</div><div class="tiny">Скорость '+researchRate().toFixed(2)+' RP/сек · изучено '+done+' из '+total+'</div>'+progress(done/total*100)+'</div>'+
- techBranches.map(techBranchCard).join('')+frontierPanel()+
+ techBranches.map(techBranchCard).join('')+frontierPanel()+card('Секретная лаборатория','<p>Рискованные эксперименты на границе возможностей моделей. Успех повышает качество лучшей модели, неудача может ударить по репутации.</p><div class="row"><span>Стоимость эксперимента</span><b class="gold">$25 000 + 20 RP</b></div><div class="row"><span>Всего экспериментов</span><b>'+s.world.experiments+'</b></div><button class="btn" data-action="experiment" '+(s.money<25000||s.research<20||!s.models.length?'disabled':'')+'>Запустить секретный эксперимент</button>')+
  '<section class="panel tt-branch tt-final" style="--branch:var(--gold)"><h3>🏆 Финал</h3>'+techNode(agi)+'<div class="tiny" style="margin:10px 0 4px">Для AGI нужны:</div>'+checklist+'</section>';
 }
