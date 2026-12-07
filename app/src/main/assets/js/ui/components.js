@@ -22,7 +22,6 @@ function render(){
  html=tutorialCard()+html+(s.world.active?worldEventModal():'');
  $('page').innerHTML=iconize(html);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
- $('nav').innerHTML=iconize($('nav').innerHTML);
  document.querySelectorAll('.top .icon-btn').forEach(b=>{if(!b.querySelector('svg'))b.innerHTML=iconize(b.innerHTML)});
  document.querySelectorAll('.top button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
  updateTopBar();updateTutorialUI();updateNavBadges();updateTrainingMiniBar();window.scrollTo(0,previousScroll);
