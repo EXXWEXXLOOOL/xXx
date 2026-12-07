@@ -24,7 +24,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
  document.querySelectorAll('.top .icon-btn').forEach(b=>{if(!b.querySelector('svg'))b.innerHTML=iconize(b.innerHTML)});
  document.querySelectorAll('.top button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===s.tab));
- updateTopBar();updateTutorialUI();updateNavBadges();updateTrainingMiniBar();window.scrollTo(0,previousScroll);
+ updateTopBar();updateTutorialUI();updateNavBadges();updateTrainingMiniBar();if(s.tab==='studio')updateTrainingEstimate();window.scrollTo(0,previousScroll);
 }
 function worldEventModal(){let e=s.world.active;return '<div class="event-overlay"><section class="event-modal"><div class="eyebrow">СРОЧНОЕ РЕШЕНИЕ · СОВЕТ ДИРЕКТОРОВ</div><h2>'+escapeHtml(e.title)+'</h2><p>'+escapeHtml(e.desc)+'</p><div class="event-choices">'+e.choices.map((x,i)=>'<button class="btn" data-action="worldChoice" data-id="'+i+'">'+escapeHtml(x.label)+'</button>').join('')+'</div><small>Решение ограничено по времени</small></section></div>'}
 function updateTrainingMiniBar(){let el=$('training-mini');if(!el)return;if(!s.training){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.innerHTML='<button data-tab="studio"><span>🧠 '+escapeHtml(s.training.name)+'</span><b>'+trainingPercent()+'%</b><i class="mini-track"><u style="width:'+trainingPercent()+'%"></u></i><small>Осталось '+Math.max(1,Math.ceil((s.training.end-Date.now())/1000))+'с · открыть Студию</small></button>'}
