@@ -30,7 +30,7 @@ android {
 
     buildTypes {
         getByName("debug")
-        create("release") {
+        getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
