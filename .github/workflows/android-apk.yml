@@ -56,6 +56,9 @@ jobs:
           grep -q 'function siteCapacity' app/src/main/assets/js/core/economy.js
           grep -q 'Regional data centers' app/src/main/assets/js/ui/screens/compute.js || grep -q 'Региональные дата-центры' app/src/main/assets/js/ui/screens/compute.js
 
+      - name: Test economy, save migration and training
+        run: node scripts/test-game-systems.js
+
       - name: Build debug APK
         run: sh ./gradlew --no-daemon assembleDebug
 
