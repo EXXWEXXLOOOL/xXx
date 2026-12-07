@@ -1,0 +1,9 @@
+'use strict';
+function compute(){
+ let demand=s.models.filter(m=>m.live).reduce((a,m)=>a+modelDemand(m),0),usage=Math.min(100,demand/Math.max(1,s.capacity)*100),cost=s.servers*.24;
+ return head('Compute Center','Вычислительная мощность — топливо твоего ИИ')+
+ '<div class="hero"><span class="tag">DATA CENTER</span><h2>Серверная инфраструктура</h2><p>Обучение требует свободных вычислительных ресурсов. После релиза модели продолжают потреблять мощность на обработку пользовательских запросов.</p><div class="big">'+s.capacity+' CU</div><div class="tiny">Доступная мощность · используется '+Math.floor(usage)+'%</div>'+progress(usage)+'</div>'+
+ '<div class="grid2"><div class="tile"><div class="ico">🧮</div><b>Нагрузка</b><strong>'+demand+' CU</strong><small>Текущий спрос от опубликованных моделей</small></div><div class="tile"><div class="ico">🔌</div><b>Расходы</b><strong>'+fmt(cost)+'/сек</strong><small>Содержание серверов и охлаждения</small></div></div>'+
+ card('Мощности и апгрейды',infraUpgrades.map(u=>'<div class="row"><div class="model"><div class="modelicon">'+u.icon+'</div><div class="model-info"><b>'+u.name+'</b><small>'+u.desc+'</small><small class="gold">'+fmt(u.price)+'</small></div></div><button class="btn small" data-action="upgrade" data-id="'+u.id+'" '+(s.money<u.price?'disabled':'')+'>Купить</button></div>').join(''))+
+ card('Управление нагрузкой','<div class="row"><span>Вычислительная мощность</span><b>'+s.capacity+' CU</b></div><div class="row"><span>Потребление моделей</span><b>'+demand+' CU</b></div><div class="row"><span>Свободный резерв</span><b class="'+(s.capacity-demand>=0?'green':'red')+'">'+(s.capacity-demand)+' CU</b></div><div class="notice">'+(demand>s.capacity?'⚠️ Серверы перегружены. Пользователи теряют скорость, а репутация может снижаться.':'✅ Мощностей хватает. Есть запас для роста аудитории и новых запусков.')+'</div>');
+}
