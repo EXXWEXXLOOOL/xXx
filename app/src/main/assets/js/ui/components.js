@@ -18,6 +18,7 @@ function progress(p){return '<div class="progress"><i style="width:'+Math.max(0,
 function card(title,body){return '<section class="panel"><h3>'+title+'</h3>'+body+'</section>'}
 function render(){
  let previousScroll=window.scrollY;
+ if(typeof openPlaygrounds!=='undefined')document.querySelectorAll('details[data-playground]').forEach(d=>{openPlaygrounds[d.dataset.playground]=d.open});
  let html=s.tab==='home'?home():s.tab==='studio'?studio():s.tab==='compute'?compute():s.tab==='team'?team():s.tab==='market'?market():s.tab==='research'?research():s.tab==='profile'?profile():s.tab==='settings'?settingsScreen():home();
  html=tutorialCard()+html+(s.world.active?worldEventModal():'');
  $('page').innerHTML=iconize(html);
