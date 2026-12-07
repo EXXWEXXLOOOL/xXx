@@ -2,7 +2,7 @@
 // Формулы экономики: доход, расходы, бонусы
 function staffCount(role){return s.staff.filter(x=>x.role===role).length}
 function payroll(){return s.staff.reduce((a,x)=>a+x.salary,0)}
-function researchRate(){return .018+(hasTech('selfplay')?.05:0)+staffCount('researcher')*.055+staffCount('data')*.025+(s.lab&&s.lab.eval?.025:0)}
+function researchRate(){return (.018+(hasTech('selfplay')?.05:0)+staffCount('researcher')*.055+staffCount('data')*.025+(s.lab&&s.lab.eval?.025:0))*(1+(s.prestige?.upgrades?.research||0)*.1)}
 function qualityBonus(){return staffCount('researcher')*2+staffCount('data')*1.5+techQualityBonus()+(s.lab.augmentation?3:0)+(s.lab.regularization?3:0)+(s.lab.alignment?4:0)+(s.lab.distill?2:0)+(s.datasets.clean||0)*.7+(s.datasets.domain||0)*1.2}
 function operatingEfficiency(){return Math.min(.42,staffCount('ops')*.08+(s.cooling ? 0.22 : 0))}
 function requestCostFactor(){return (hasTech('quant')?.8:1)*(hasTech('compiler')?.9:1)*(s.lab.cache?.82:1)*(s.lab.distill?.92:1)*(1-operatingEfficiency())}
@@ -13,7 +13,7 @@ function incomeRate(){
  if(hasTech('agi'))revenue*=1.15;
  revenue*=1+regionBonus('revenue');
  revenue*=1-Math.min(.24,regionBonus('tax')*(1-Math.min(.5,(s.infra.security||0)*.08)));
- return revenue-cost;
+ revenue*=1+(s.prestige?.upgrades?.income||0)*.05;return revenue-cost;
 }
 function valuation(){return Math.max(12000,s.money*1.2+s.rep*900+s.users*5+s.models.length*2200)}
 function totalUsers(){return s.models.reduce((a,m)=>a+(m.live?m.users:0),0)}
