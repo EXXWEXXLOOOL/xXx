@@ -47,6 +47,7 @@ function buyPrestigeUpgrade(id){
 }
 function performPrestige(){
  if(!prestigeCan()){toast(s.training?'Заверши обучение перед престижем':'Нужен уровень компании '+prestigeThreshold());return}
+ if(!confirm('Престиж перезапустит компанию: деньги, модели, сотрудников, технологии, регионы и инфраструктура будут сброшены. Престижные очки, улучшения и достижения сохранятся. Продолжить?'))return;
  const old=s,reward=prestigeReward(),nextCount=old.prestige.count+1;
  const career=Object.assign({},old.stats,{startedAt:old.stats.startedAt||Date.now()});
  const meta={count:nextCount,points:old.prestige.points+reward,totalLevels:(old.prestige.totalLevels||0)+old.level,upgrades:Object.assign({},old.prestige.upgrades)};
